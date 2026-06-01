@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre Nós — Purrfect Manga</title>
+    <meta name="description" content="Conheça a história da Purrfect Manga, nossa missão, valores e os gatinhos que fazem parte da família.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Quicksand:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ============================================
+           ESTILOS ESPECÍFICOS — SOBRE
+           ============================================ */
+        
+        /* Hero */
+        .page-hero {
+            background: linear-gradient(135deg, var(--marrom-escuro) 0%, var(--marrom) 50%, var(--marrom-claro) 100%);
+            padding: 80px 20px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-hero::before {
+            content: '🐱';
+            position: absolute;
+            font-size: 20rem;
+            opacity: 0.05;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .page-hero h2 {
+            font-family: var(--fonte-titulo);
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--amarelo-claro);
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .page-hero p {
+            color: var(--bege-escuro);
+            font-size: 1.1rem;
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* ============================================
+           HISTÓRIA — DESTAQUE PRINCIPAL
+           ============================================ */
+        .historia-section {
+            padding: 80px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .historia-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .historia-imagem {
+            position: relative;
+        }
+        
+        .historia-img-main {
+            width: 100%;
+            aspect-ratio: 1;
+            max-width: 420px;
+            margin: 0 auto;
+            background: linear-gradient(145deg, var(--rosa-pastel), var(--azul-pastel), var(--amarelo-pastel));
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 25px 60px rgba(139, 105, 20, 0.15);
+            border: 5px solid white;
+            position: relative;
+            animation: morph-slow 10s ease-in-out infinite;
+        }
+        
+        @keyframes morph-slow {
+            0%, 100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+            50% { border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%; }
+        }
+        
+        .historia-img-main::before {
+            content: '';
+            position: absolute;
+            inset: -12px;
+            border-radius: 35% 75% 75% 35% / 35% 35% 75% 75%;
+            background: linear-gradient(145deg, var(--rosa), var(--amarelo));
+            opacity: 0.2;
+            z-index: -1;
+            animation: morph-slow 10s ease-in-out infinite reverse;
+        }
+        
+        .historia-emoji {
+            font-size: 7rem;
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.1));
+            animation: float-gentle 4s ease-in-out infinite;
+        }
+        
+        .historia-texto h3 {
+            font-family: var(--fonte-titulo);
+            font-size: 2rem;
+            color: var(--marrom-escuro);
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+        
+        .historia-texto p {
+            color: var(--texto-medio);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 18px;
+        }
+        
+        .historia-destaque {
+            background: linear-gradient(135deg, var(--rosa-pastel), var(--amarelo-pastel));
+            border-radius: 16px;
+            padding: 20px 25px;
+            margin: 25px 0;
+            border-left: 5px solid var(--rosa);
+            font-style: italic;
+            color: var(--marrom-escuro);
+            font-size: 1.1rem;
+            line-height: 1.7;
+            position: relative;
+        }
+        
+        .historia-destaque::before {
+            content: '"';
+            position: absolute;
+            top: 5px;
+            left: 15px;
+            font-size: 3rem;
+            color: var(--rosa);
+            opacity: 0.3;
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+        
+        /* ============================================
+           NÚMEROS DESTACADOS
+           ============================================ */
+        .numeros-section {
+            background: linear-gradient(135deg, var(--bege), var(--rosa-pastel));
+            padding: 60px 20px;
+        }
+        
+        .numeros-grid {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+        
+        .numero-item {
+            padding: 20px;
+        }
+        
+        .numero-valor {
+            font-family: var(--fonte-titulo);
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--marrom), var(--rosa-escuro));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+        
+        .numero-label {
+            color: var(--texto-claro);
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+        
+        /* ============================================
+           MISSÃO & VALORES
+           ============================================ */
+        .valores-section {
+            padding: 80px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .section-header-center {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-header-center h3 {
+            font-family: var(--fonte-titulo);
+            font-size: 2rem;
+            color: var(--marrom-escuro);
+            margin-bottom: 10px;
+        }
+        
+        .section-header-center p {
+            color: var(--texto-claro);
+            font-size: 1.05rem;
+        }
+        
+        .valores-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+        
+        .valor-card {
+            background: var(--fundo-card);
+            border-radius: 24px;
+            padding: 35px 25px;
+            text-align: center;
+            box-shadow: var(--sombra-suave);
+            border-top: 5px solid var(--rosa);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .valor-card:nth-child(2) { border-top-color: var(--amarelo); }
+        .valor-card:nth-child(3) { border-top-color: var(--verde); }
+        
+        .valor-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--sombra-media);
+        }
+        
+        .valor-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--rosa), var(--amarelo), var(--verde));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+        
+        .valor-card:hover::after {
+            transform: scaleX(1);
+        }
+        
+        .valor-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 20px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+        }
+        
+        .valor-card:nth-child(1) .valor-icon { background: linear-gradient(135deg, var(--rosa-pastel), var(--rosa)); }
+        .valor-card:nth-child(2) .valor-icon { background: linear-gradient(135deg, var(--amarelo-pastel), var(--amarelo)); }
+        .valor-card:nth-child(3) .valor-icon { background: linear-gradient(135deg, var(--verde-pastel), var(--verde)); }
+        
+        .valor-card h4 {
+            font-family: var(--fonte-titulo);
+            color: var(--marrom-escuro);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .valor-card p {
+            color: var(--texto-claro);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        
+        /* ============================================
+           EQUIPE / GATINHOS
+           ============================================ */
+        .gatinhos-section {
+            background: linear-gradient(180deg, var(--fundo-principal) 0%, var(--rosa-pastel) 100%);
+            padding: 80px 20px;
+        }
+        
+        .gatinhos-grid {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+        
+        .gato-card {
+            background: var(--fundo-card);
+            border-radius: 24px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: var(--sombra-suave);
+            transition: all 0.4s ease;
+            border: 2px solid transparent;
+            position: relative;
+        }
+        
+        .gato-card:hover {
+            transform: translateY(-12px);
+            border-color: var(--rosa);
+            box-shadow: var(--sombra-media);
+        }
+        
+        .gato-avatar {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .gato-card:hover .gato-avatar {
+            transform: scale(1.1);
+        }
+        
+        .gato-avatar.momo { background: linear-gradient(135deg, #FFE0B2, #FFCC80); }
+        .gato-avatar.luna { background: linear-gradient(135deg, #E1BEE7, #CE93D8); }
+        .gato-avatar.kuro { background: linear-gradient(135deg, #B0BEC5, #90A4AE); }
+        .gato-avatar.sakura { background: linear-gradient(135deg, #F8BBD9, #F48FB1); }
+        
+        .gato-avatar::after {
+            content: '';
+            position: absolute;
+            inset: -6px;
+            border-radius: 50%;
+            border: 3px dashed var(--rosa);
+            animation: spin-slow 12s linear infinite;
+        }
+        
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .gato-card h4 {
+            font-family: var(--fonte-titulo);
+            color: var(--marrom-escuro);
+            font-size: 1.2rem;
+            margin-bottom: 4px;
+        }
+        
+        .gato-raca {
+            font-size: 0.8rem;
+            color: var(--rosa-escuro);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .gato-desc {
+            font-size: 0.85rem;
+            color: var(--texto-claro);
+            line-height: 1.5;
+        }
+        
+        .gato-tag {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 5px 14px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        
+        .tag-dorminhoco { background: var(--azul-pastel); color: #1565C0; }
+        .tag-brincalhao { background: var(--rosa-pastel); color: #C2185B; }
+        .tag-fofo { background: var(--amarelo-pastel); color: #E65100; }
+        .tag-curioso { background: var(--verde-pastel); color: #2E7D32; }
+        
+        /* ============================================
+           CTA FINAL
+           ============================================ */
+        .cta-sobre {
+            padding: 80px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--bege-claro), var(--azul-pastel), var(--rosa-pastel));
+        }
+        
+        .cta-sobre h3 {
+            font-family: var(--fonte-titulo);
+            font-size: 2.2rem;
+            color: var(--marrom-escuro);
+            margin-bottom: 15px;
+        }
+        
+        .cta-sobre p {
+            color: var(--texto-medio);
+            font-size: 1.1rem;
+            max-width: 500px;
+            margin: 0 auto 30px;
+            line-height: 1.7;
+        }
+        
+        .cta-sobre-btns {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn-cta {
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-family: var(--fonte-titulo);
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-cta-primary {
+            background: linear-gradient(135deg, var(--marrom), var(--marrom-escuro));
+            color: white;
+            box-shadow: 0 6px 20px rgba(92, 64, 51, 0.3);
+        }
+        
+        .btn-cta-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(92, 64, 51, 0.4);
+        }
+        
+        .btn-cta-secondary {
+            background: white;
+            color: var(--marrom-escuro);
+            border: 2px solid var(--bege-escuro);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+        
+        .btn-cta-secondary:hover {
+            background: var(--fundo-principal);
+            transform: translateY(-3px);
+        }
+        
+        /* ============================================
+           RESPONSIVIDADE
+           ============================================ */
+        @media (max-width: 992px) {
+            .historia-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .historia-imagem {
+                order: -1;
+                max-width: 350px;
+                margin: 0 auto;
+            }
+            
+            .numeros-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .valores-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .gatinhos-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .page-hero h2 {
+                font-size: 2rem;
+            }
+            
+            .historia-texto h3 {
+                font-size: 1.6rem;
+            }
+            
+            .numeros-grid {
+                gap: 20px;
+            }
+            
+            .numero-valor {
+                font-size: 2.2rem;
+            }
+            
+            .valores-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+            
+            .gatinhos-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+            
+            .gato-avatar {
+                width: 80px;
+                height: 80px;
+                font-size: 2.5rem;
+            }
+            
+            .cta-sobre h3 {
+                font-size: 1.7rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .page-hero h2 {
+                font-size: 1.6rem;
+            }
+            
+            .numeros-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .gatinhos-grid {
+                grid-template-columns: 1fr;
+                max-width: 280px;
+                margin: 0 auto;
+            }
+            
+            .cta-sobre-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn-cta {
+                width: 100%;
+                max-width: 280px;
+                justify-content: center;
+            }
+        }
+        
+        @keyframes float-gentle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- ============================================
+         HEADER
+         ============================================ -->
+    <header class="site-header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">🐱</span>
+                <h1>Purrfect Manga</h1>
+            </a>
+            <nav class="main-nav">
+                <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="cardapio.html" class="nav-link">Cardápio</a></li>
+                    <li><a href="sobre.html" class="nav-link active">Sobre</a></li>
+                    <li><a href="localizacao.html" class="nav-link">Localização</a></li>
+                    <li><a href="reserva.html" class="nav-link">Reserva</a></li>
+                    <li>
+                        <a href="carrinho.html" class="nav-link cart-link">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count" id="cartCount">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ============================================
+         HERO
+         ============================================ -->
+    <section class="page-hero">
+        <h2>Nossa História</h2>
+        <p>De um sonho de duas irmãs apaixonadas por café, anime e gatos, nasceu o Purrfect Manga.</p>
+    </section>
+
+    <!-- ============================================
+         HISTÓRIA DESTACADA
+         ============================================ -->
+    <section class="historia-section">
+        <div class="historia-grid">
+            <div class="historia-imagem">
+                <div class="historia-img-main">
+                    <span class="historia-emoji">☕🐱📚</span>
+                </div>
+            </div>
+            <div class="historia-texto">
+                <h3>Um Sonho que Virou Realidade em 2022</h3>
+                <p>
+                    Tudo começou quando Yumi e Hana, duas irmãs nascidas no Brasil mas criadas entre mangás e cafés japoneses, decidiram criar um espaço que reunisse tudo o que amavam.
+                </p>
+                <div class="historia-destaque">
+                    Queríamos um lugar onde as pessoas pudessem desacelerar, saborear um café de verdade e serem recebidas por ronrons sinceros. Um refúgio do mundo acelerado.
+                </div>
+                <p>
+                    Em 2022, inauguramos nossa primeira unidade na Liberdade com apenas 4 gatinhos resgatados e 20 títulos de mangá. Hoje, somos referência em São Paulo, com uma família de 12 gatinhos adotados, mais de 50 mangás e uma comunidade de clientes que viraram amigos.
+                </p>
+                <p>
+                    Cada xícara servida carrega não apenas café de qualidade, mas a promessa de um momento de paz, conexão e alegria.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         NÚMEROS QUE IMPORTAM
+         ============================================ -->
+    <section class="numeros-section">
+        <div class="numeros-grid">
+            <div class="numero-item">
+                <div class="numero-valor">2022</div>
+                <div class="numero-label">Ano de Fundação</div>
+            </div>
+            <div class="numero-item">
+                <div class="numero-valor">12</div>
+                <div class="numero-label">Gatinhos Resgatados</div>
+            </div>
+            <div class="numero-item">
+                <div class="numero-valor">50+</div>
+                <div class="numero-label">Títulos de Mangá</div>
+            </div>
+            <div class="numero-item">
+                <div class="numero-valor">15K+</div>
+                <div class="numero-label">Clientes Felizes</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         MISSÃO & VALORES
+         ============================================ -->
+    <section class="valores-section">
+        <div class="section-header-center">
+            <h3>O Que Nos Move</h3>
+            <p>Três pilares que guiam cada decisão na Purrfect Manga</p>
+        </div>
+        <div class="valores-grid">
+            <div class="valor-card">
+                <div class="valor-icon">☕</div>
+                <h4>Café com Propósito</h4>
+                <p>Trabalhamos com grãos de pequenos produtores brasileiros, torrados artesanalmente semanalmente. Qualidade que você sente no primeiro gole.</p>
+            </div>
+            <div class="valor-card">
+                <div class="valor-icon">🐱</div>
+                <h4>Amor pelos Gatos</h4>
+                <p>Todos os nossos gatinhos são resgatados de abrigos e recebem cuidados veterinários completos. Eles não são atração — são família.</p>
+            </div>
+            <div class="valor-card">
+                <div class="valor-icon">🌸</div>
+                <h4>Cultura & Acolhimento</h4>
+                <p>Promovemos a cultura japonesa com respeito e autenticidade. Nosso espaço é inclusivo, acolhedor e livre de julgamentos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         OS GATINHOS
+         ============================================ -->
+ <section class="gatinhos-section" id="gatinhos">
+    <div class="section-header-center">
+        <h3>As Estrelas da Casa</h3>
+        <p>Cada um com sua história, personalidade e um lugar especial no nosso coração</p>
+    </div>
+
+    <div class="gatinhos-grid">
+
+        <!-- MOMO -->
+        <div class="gato-card">
+            <div class="gato-avatar momo">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyxzm_9VFCyxdjP33pf_E1sg7Ca55KigU3fw&s" alt="Momo">
+            </div>
+
+            <h4>Momo</h4>
+            <p class="gato-raca">Maine Coon · 4 anos</p>
+            <p class="gato-desc">
+                O primeiro resgatado. Líder paciente, adora dormir em cima dos mangás 
+                e "supervisiona" a cafeteria.
+            </p>
+            <span class="gato-tag tag-dorminhoco">😴 Dorminhoco</span>
+        </div>
+
+        <!-- LUNA -->
+        <div class="gato-card">
+            <div class="gato-avatar luna">
+                <img src="https://m.media-amazon.com/images/I/71FMw+WEm8L._AC_UF1000,1000_QL80_.jpg" alt="Luna">
+            </div>
+
+            <h4>Luna</h4>
+            <p class="gato-raca">Siamês · 2 anos</p>
+            <p class="gato-desc">
+                A vocalista da casa. Mia para todos os clientes e é a primeira 
+                a pular no colo de quem senta.
+            </p>
+            <span class="gato-tag tag-brincalhao">🎾 Brincalhona</span>
+        </div>
+
+        <!-- KURO -->
+        <div class="gato-card">
+            <div class="gato-avatar kuro">
+                <img src="https://kids.pplware.sapo.pt/wp-content/uploads/2015/07/gatos-engra%C3%A7ados.jpg" alt="Kuro">
+            </div>
+
+            <h4>Kuro</h4>
+            <p class="gato-raca">Bombaim · 3 anos</p>
+            <p class="gato-desc">
+                O misterioso. Aparece do nada, julga sua escolha de café e some. 
+                Fiel apenas àqueles que oferecem petiscos.
+            </p>
+            <span class="gato-tag tag-fofo">🖤 Fofo</span>
+        </div>
+
+        <!-- SAKURA -->
+        <div class="gato-card">
+            <div class="gato-avatar sakura">
+                <img src="https://www.estadao.com.br/resizer/v2/KJDE6VL4F5AVJJJBLH5XYGVWD4.png?quality=80&auth=9298eb03c61f9b7995df9a8c47b7eed8ca9e118c532d97b464527bc3286740b8&width=380" alt="Sakura">
+            </div>
+
+            <h4>Sakura</h4>
+            <p class="gato-raca">Ragdoll · 1 ano</p>
+            <p class="gato-desc">
+                A bebê da família. Super meiga, ama colo e é a favorita das crianças. 
+                Ronrona alto o dia todo.
+            </p>
+            <span class="gato-tag tag-curioso">👀 Curiosa</span>
+        </div>
+
+    </div>
+</section>
+
+    <!-- ============================================
+         CTA FINAL
+         ============================================ -->
+    <section class="cta-sobre">
+        <h3>Venha Fazer Parte da Nossa História</h3>
+        <p>Seja para um café rápido, uma tarde de leitura ou simplesmente receber um ronron de presente, estamos te esperando.</p>
+        <div class="cta-sobre-btns">
+            <a href="reserva.html" class="btn-cta btn-cta-primary">
+                <i class="fas fa-calendar-check"></i>
+                Reservar Mesa
+            </a>
+            <a href="cardapio.html" class="btn-cta btn-cta-secondary">
+                <i class="fas fa-utensils"></i>
+                Ver Cardápio
+            </a>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <span class="footer-icon">🐱</span>
+                <h3>Purrfect Manga</h3>
+                <p>Onde cada xícara conta uma história e cada gatinho rouba um pedacinho do seu coração.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Links Rápidos</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="cardapio.html">Cardápio</a></li>
+                    <li><a href="sobre.html">Sobre Nós</a></li>
+                    <li><a href="localizacao.html">Localização</a></li>
+                    <li><a href="reserva.html">Reservas</a></li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <h4>Siga-nos</h4>
+                <div class="social-icons">
+                    <a href="https://instagram.com/purrfectmanga" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://twitter.com/purrfectmanga" target="_blank" rel="noopener" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="https://tiktok.com/@purrfectmanga" target="_blank" rel="noopener" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>🐾 Purrfect Manga © 2026 — Feito com amor, café e muitos ronrons ☕🐱</p>
+        </div>
+    </footer>
+
+    <!-- ============================================
+         SCRIPTS
+         ============================================ -->
+    <script>
+        // Menu Mobile
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            menuToggle.classList.toggle('active');
+            document.body.style.overflow = navMenu.classList.contains('active') ? 'hidden' : '';
+        });
+        
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                menuToggle.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+        
+        // Carrinho
+        let cart = JSON.parse(localStorage.getItem('purrfectCart')) || [];
+        const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+        document.getElementById('cartCount').textContent = count;
+    </script>
+</body>
+</html>

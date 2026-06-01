@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Localização e Contato — Purrfect Manga</title>
+    <meta name="description" content="Encontre a Purrfect Manga em São Paulo. Endereço, mapa, telefone e redes sociais.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Quicksand:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ============================================
+           ESTILOS ESPECÍFICOS — LOCALIZAÇÃO
+           ============================================ */
+        
+        /* Hero pequeno da página */
+        .page-hero {
+            background: linear-gradient(135deg, var(--bege-claro) 0%, var(--azul-pastel) 50%, var(--rosa-pastel) 100%);
+            padding: 60px 20px 50px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-hero::before {
+            content: '📍';
+            position: absolute;
+            font-size: 15rem;
+            opacity: 0.06;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .page-hero h2 {
+            font-family: var(--fonte-titulo);
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--marrom-escuro);
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .page-hero p {
+            color: var(--texto-claro);
+            font-size: 1.05rem;
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Seção principal */
+        .localizacao-main {
+            padding: 50px 20px 80px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        
+        .localizacao-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+        
+        /* Mapa */
+        .mapa-box {
+            background: var(--fundo-card);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--sombra-suave);
+            border: 2px solid var(--bege);
+        }
+        
+        .mapa-iframe {
+            width: 100%;
+            height: 400px;
+            border: none;
+            display: block;
+        }
+        
+        .mapa-info {
+            padding: 20px 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(90deg, var(--bege), var(--bege-claro));
+        }
+        
+        .mapa-info-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--rosa), var(--rosa-claro));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+        
+        .mapa-info-text {
+            font-size: 0.9rem;
+            color: var(--texto-medio);
+        }
+        
+        .mapa-info-text strong {
+            color: var(--marrom-escuro);
+            display: block;
+            font-family: var(--fonte-titulo);
+        }
+        
+        /* Botão Google Maps */
+        .btn-maps {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #4285F4, #34A853);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-family: var(--fonte-titulo);
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(66, 133, 244, 0.3);
+            margin-top: 20px;
+        }
+        
+        .btn-maps:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(66, 133, 244, 0.4);
+        }
+        
+        /* Painel de contato */
+        .contato-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .contato-card {
+            background: var(--fundo-card);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: var(--sombra-suave);
+            border-left: 5px solid var(--rosa);
+            transition: all 0.3s ease;
+        }
+        
+        .contato-card:hover {
+            transform: translateX(8px);
+            box-shadow: var(--sombra-media);
+        }
+        
+        .contato-card:nth-child(2) { border-left-color: var(--amarelo); }
+        .contato-card:nth-child(3) { border-left-color: var(--verde); }
+        .contato-card:nth-child(4) { border-left-color: var(--azul-claro); }
+        
+        .contato-card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 12px;
+        }
+        
+        .contato-card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+        
+        .contato-card:nth-child(1) .contato-card-icon { background: linear-gradient(135deg, var(--rosa), var(--rosa-claro)); }
+        .contato-card:nth-child(2) .contato-card-icon { background: linear-gradient(135deg, var(--amarelo), var(--amarelo-claro)); }
+        .contato-card:nth-child(3) .contato-card-icon { background: linear-gradient(135deg, var(--verde), var(--verde-claro)); }
+        .contato-card:nth-child(4) .contato-card-icon { background: linear-gradient(135deg, var(--azul-claro), var(--azul-pastel)); }
+        
+        .contato-card h4 {
+            font-family: var(--fonte-titulo);
+            color: var(--marrom-escuro);
+            font-size: 1.1rem;
+        }
+        
+        .contato-card p {
+            color: var(--texto-medio);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        .contato-card a {
+            color: var(--verde);
+            font-weight: 700;
+            transition: color 0.3s ease;
+        }
+        
+        .contato-card a:hover {
+            color: var(--marrom);
+        }
+        
+        /* Redes sociais */
+        .social-panel {
+            background: linear-gradient(135deg, var(--marrom-escuro), var(--marrom));
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            color: var(--bege);
+        }
+        
+        .social-panel h4 {
+            font-family: var(--fonte-titulo);
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: var(--amarelo-claro);
+        }
+        
+        .social-panel p {
+            font-size: 0.9rem;
+            color: var(--bege-escuro);
+            margin-bottom: 20px;
+        }
+        
+        .social-grid {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .social-btn-lg {
+            width: 55px;
+            height: 55px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+        
+        .social-btn-lg:hover {
+            transform: translateY(-5px) rotate(8deg);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .social-btn-lg.instagram { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+        .social-btn-lg.twitter { background: linear-gradient(135deg, #1DA1F2, #0d8ecf); }
+        .social-btn-lg.tiktok { background: linear-gradient(135deg, #000000, #25F4EE, #FE2C55); }
+        .social-btn-lg.whatsapp { background: linear-gradient(135deg, #25D366, #128C7E); }
+        
+        /* Horário de funcionamento */
+        .horario-box {
+            background: var(--fundo-card);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: var(--sombra-suave);
+            margin-top: 20px;
+        }
+        
+        .horario-box h4 {
+            font-family: var(--fonte-titulo);
+            color: var(--marrom-escuro);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .horario-linha {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px dashed var(--bege-escuro);
+            font-size: 0.95rem;
+        }
+        
+        .horario-linha:last-child {
+            border-bottom: none;
+        }
+        
+        .horario-linha span:first-child {
+            color: var(--texto-medio);
+        }
+        
+        .horario-linha span:last-child {
+            font-weight: 700;
+            color: var(--marrom-escuro);
+        }
+        
+        .horario-linha.destaque {
+            background: linear-gradient(90deg, var(--rosa-pastel), transparent);
+            margin: 0 -10px;
+            padding: 10px;
+            border-radius: 10px;
+            border-bottom: none;
+        }
+        
+        /* ============================================
+           RESPONSIVIDADE
+           ============================================ */
+        @media (max-width: 992px) {
+            .localizacao-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .mapa-iframe {
+                height: 350px;
+            }
+            
+            .contato-panel {
+                max-width: 600px;
+                margin: 0 auto;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .page-hero h2 {
+                font-size: 1.7rem;
+            }
+            
+            .page-hero p {
+                font-size: 0.95rem;
+            }
+            
+            .localizacao-main {
+                padding: 30px 15px 60px;
+            }
+            
+            .mapa-iframe {
+                height: 300px;
+            }
+            
+            .contato-card {
+                padding: 20px;
+            }
+            
+            .social-panel {
+                padding: 25px 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .page-hero h2 {
+                font-size: 1.4rem;
+            }
+            
+            .mapa-iframe {
+                height: 250px;
+            }
+            
+            .btn-maps {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ============================================
+         HEADER
+         ============================================ -->
+    <header class="site-header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">🐱</span>
+                <h1>Purrfect Manga</h1>
+            </a>
+            <nav class="main-nav">
+                <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="cardapio.html" class="nav-link">Cardápio</a></li>
+                    <li><a href="sobre.html" class="nav-link">Sobre</a></li>
+                    <li><a href="Localizacao.html" class="nav-link active">Localização</a></li>
+                    <li><a href="reserva.html" class="nav-link">Reserva</a></li>
+                    <li>
+                        <a href="carrinho.html" class="nav-link cart-link">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count" id="cartCount">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ============================================
+         HERO DA PÁGINA
+         ============================================ -->
+    <section class="page-hero">
+        <h2>📍 Onde Nos Encontrar</h2>
+        <p>Estamos no coração do bairro Otaku, prontos para receber você e seu amor por café e gatinhos!</p>
+    </section>
+
+    <!-- ============================================
+         CONTEÚDO PRINCIPAL
+         ============================================ -->
+    <main class="localizacao-main">
+        <div class="localizacao-grid">
+            
+            <!-- COLUNA ESQUERDA: Mapa -->
+            <div class="mapa-coluna">
+                <div class="mapa-box">
+                    <!-- Mapa do Google Maps embed -->
+                    <iframe 
+                        class="mapa-iframe"
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.197587366195!2d-46.63463492499102!3d-23.564252478797!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59c8da0aa315%3A0xd2f2f6e5c3e8e8e8!2sLiberdade%2C%20S%C3%A3o%20Paulo%20-%20SP!5e0!3m2!1spt-BR!2sbr!4v1700000000000!5m2!1spt-BR!2sbr"
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Mapa da localização Purrfect Manga">
+                    </iframe>
+                    
+                    <div class="mapa-info">
+                        <div class="mapa-info-icon">📍</div>
+                        <div class="mapa-info-text">
+                            <strong>Rua dos Gatinhos, 42 — Liberdade, São Paulo/SP</strong>
+                            Próximo à estação Liberdade (Linha 1-Azul)
+                        </div>
+                    </div>
+                </div>
+                
+                <a 
+                    href="https://www.google.com/maps/dir/?api=1&destination=Rua+dos+Gatinhos+42+Liberdade+São+Paulo+SP" 
+                    target="_blank" 
+                    rel="noopener"
+                    class="btn-maps">
+                    <i class="fas fa-location-arrow"></i>
+                    Abrir no Google Maps
+                </a>
+            </div>
+
+            <!-- COLUNA DIREITA: Contato -->
+            <div class="contato-panel">
+                
+                <!-- Endereço -->
+                <div class="contato-card">
+                    <div class="contato-card-header">
+                        <div class="contato-card-icon">🏠</div>
+                        <h4>Endereço Completo</h4>
+                    </div>
+                    <p>
+                        Rua dos Gatinhos, 42<br>
+                        Bairro Otaku, Liberdade<br>
+                        São Paulo — SP, 01503-000<br>
+                        <em style="color: var(--texto-claro); font-size: 0.85rem;">Próximo à estação Liberdade (Linha 1-Azul)</em>
+                    </p>
+                </div>
+
+                <!-- Telefone -->
+                <div class="contato-card">
+                    <div class="contato-card-header">
+                        <div class="contato-card-icon">📞</div>
+                        <h4>Telefone & WhatsApp</h4>
+                    </div>
+                    <p>
+                        <a href="tel:+5511987654321">(11) 98765-4321</a><br>
+                        <span style="color: var(--texto-claro); font-size: 0.85rem;">Atendimento de 8h às 22h</span>
+                    </p>
+                </div>
+
+                <!-- E-mail -->
+                <div class="contato-card">
+                    <div class="contato-card-header">
+                        <div class="contato-card-icon">✉️</div>
+                        <h4>E-mail</h4>
+                    </div>
+                    <p>
+                        <a href="mailto:oi@purrfectmanga.com.br">oi@purrfectmanga.com.br</a><br>
+                        <span style="color: var(--texto-claro); font-size: 0.85rem;">Respondemos em até 24h</span>
+                    </p>
+                </div>
+
+                <!-- Horário -->
+                <div class="horario-box">
+                    <h4><i class="far fa-clock" style="color: var(--rosa);"></i> Horário de Funcionamento</h4>
+                    <div class="horario-linha">
+                        <span>Segunda-feira</span>
+                        <span>8h — 22h</span>
+                    </div>
+                    <div class="horario-linha">
+                        <span>Terça-feira</span>
+                        <span>8h — 22h</span>
+                    </div>
+                    <div class="horario-linha">
+                        <span>Quarta-feira</span>
+                        <span>8h — 22h</span>
+                    </div>
+                    <div class="horario-linha">
+                        <span>Quinta-feira</span>
+                        <span>8h — 22h</span>
+                    </div>
+                    <div class="horario-linha">
+                        <span>Sexta-feira</span>
+                        <span>8h — 23h</span>
+                    </div>
+                    <div class="horario-linha destaque">
+                        <span>🎉 Sábado</span>
+                        <span>9h — 23h</span>
+                    </div>
+                    <div class="horario-linha destaque">
+                        <span>🎉 Domingo</span>
+                        <span>9h — 22h</span>
+                    </div>
+                </div>
+
+                <!-- Redes Sociais -->
+                <div class="social-panel">
+                    <h4>🌐 Siga a Purrfect Manga</h4>
+                    <p>Fotos dos gatinhos, novidades do cardápio e eventos especiais:</p>
+                    <div class="social-grid">
+                        <a href="https://instagram.com/purrfectmanga" target="_blank" rel="noopener" class="social-btn-lg instagram" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://twitter.com/purrfectmanga" target="_blank" rel="noopener" class="social-btn-lg twitter" aria-label="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://tiktok.com/@purrfectmanga" target="_blank" rel="noopener" class="social-btn-lg tiktok" aria-label="TikTok">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                        <a href="https://wa.me/5511987654321" target="_blank" rel="noopener" class="social-btn-lg whatsapp" aria-label="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <span class="footer-icon">🐱</span>
+                <h3>Purrfect Manga</h3>
+                <p>Onde cada xícara conta uma história e cada gatinho rouba um pedacinho do seu coração.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Links Rápidos</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="cardapio.html">Cardápio</a></li>
+                    <li><a href="sobre.html">Sobre Nós</a></li>
+                    <li><a href="localizacao.html">Localização</a></li>
+                    <li><a href="reserva.html">Reservas</a></li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <h4>Siga-nos</h4>
+                <div class="social-icons">
+                    <a href="https://instagram.com/purrfectmanga" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://twitter.com/purrfectmanga" target="_blank" rel="noopener" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="https://tiktok.com/@purrfectmanga" target="_blank" rel="noopener" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>🐾 Purrfect Manga © 2026 — Feito por Maria Gabriela☕🐱</p>
+        </div>
+    </footer>
+
+    <!-- ============================================
+         SCRIPTS
+         ============================================ -->
+    <script>
+        // Menu Mobile
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            menuToggle.classList.toggle('active');
+            document.body.style.overflow = navMenu.classList.contains('active') ? 'hidden' : '';
+        });
+        
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                menuToggle.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+        
+        // Carrinho
+        let cart = JSON.parse(localStorage.getItem('purrfectCart')) || [];
+        const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+        document.getElementById('cartCount').textContent = count;
+    </script>
+</body>
+</html>

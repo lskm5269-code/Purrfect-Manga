@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardápio — Purrfect Manga</title>
+    <meta name="description" content="Cardápio completo da Purrfect Manga. Cafés especiais, doces japoneses, salgados e bebidas temáticas de anime.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Quicksand:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ============================================
+           ESTILOS ESPECÍFICOS — CARDÁPIO
+           ============================================ */
+        
+        /* Hero do Cardápio */
+        .page-hero {
+            background: linear-gradient(135deg, var(--bege-claro) 0%, var(--amarelo-pastel) 30%, var(--rosa-pastel) 70%, var(--azul-pastel) 100%);
+            padding: 60px 20px 50px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-hero::before {
+            content: '☕';
+            position: absolute;
+            font-size: 18rem;
+            opacity: 0.05;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .page-hero h2 {
+            font-family: var(--fonte-titulo);
+            font-size: 2.6rem;
+            font-weight: 800;
+            color: var(--marrom-escuro);
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .page-hero p {
+            color: var(--texto-claro);
+            font-size: 1.1rem;
+            max-width: 550px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Badge flutuante do carrinho */
+        .floating-cart {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 100;
+            background: linear-gradient(135deg, var(--rosa), var(--rosa-escuro));
+            color: white;
+            padding: 16px 24px;
+            border-radius: 50px;
+            font-family: var(--fonte-titulo);
+            font-weight: 700;
+            font-size: 1rem;
+            box-shadow: 0 8px 30px rgba(233, 30, 99, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: none;
+            animation: float-gentle 3s ease-in-out infinite;
+        }
+        
+        .floating-cart:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 40px rgba(233, 30, 99, 0.5);
+        }
+        
+        .floating-cart i {
+            font-size: 1.2rem;
+        }
+        
+        .floating-cart .cart-total {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+        
+        @keyframes float-gentle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        
+        /* ============================================
+           FILTROS DE CATEGORIA
+           ============================================ */
+        .filtros-section {
+            padding: 30px 20px;
+            background: var(--fundo-principal);
+            position: sticky;
+            top: 70px;
+            z-index: 50;
+            box-shadow: 0 4px 20px rgba(139, 105, 20, 0.06);
+        }
+        
+        .filtros-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+            scrollbar-width: none;
+        }
+        
+        .filtros-container::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .filtro-btn {
+            padding: 10px 22px;
+            border-radius: 50px;
+            border: 2px solid var(--bege-escuro);
+            background: white;
+            font-family: var(--fonte-titulo);
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--texto-medio);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .filtro-btn:hover {
+            border-color: var(--rosa);
+            background: var(--rosa-pastel);
+            color: var(--marrom-escuro);
+        }
+        
+        .filtro-btn.active {
+            background: linear-gradient(135deg, var(--marrom), var(--marrom-escuro));
+            color: white;
+            border-color: var(--marrom);
+            box-shadow: 0 4px 15px rgba(92, 64, 51, 0.2);
+        }
+        
+        .filtro-btn .filtro-icon {
+            font-size: 1.1rem;
+        }
+        
+        /* ============================================
+           SEÇÕES DE CATEGORIA
+           ============================================ */
+        .cardapio-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px 80px;
+        }
+        
+        .categoria-section {
+            margin-bottom: 60px;
+        }
+        
+        .categoria-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--bege);
+        }
+        
+        .categoria-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+        
+        .categoria-header h3 {
+            font-family: var(--fonte-titulo);
+            font-size: 1.6rem;
+            color: var(--marrom-escuro);
+        }
+        
+        .categoria-header p {
+            color: var(--texto-claro);
+            font-size: 0.95rem;
+        }
+        
+        /* ============================================
+           GRID DE PRODUTOS
+           ============================================ */
+        .produtos-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+        
+        /* Card de produto premium */
+        .produto-cardapio {
+            background: var(--fundo-card);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 6px 25px rgba(139, 105, 20, 0.06);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid transparent;
+            position: relative;
+        }
+        
+        .produto-cardapio:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 45px rgba(139, 105, 20, 0.12);
+            border-color: var(--rosa);
+        }
+        
+        .produto-cardapio:hover .produto-img-container {
+            transform: scale(1.05);
+        }
+        
+        /* Imagem do produto */
+        .produto-img-wrapper {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .produto-img-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.5s ease;
+            position: relative;
+        }
+        
+        /* Variações de fundo por tipo */
+        .bg-cafe { background: linear-gradient(135deg, #D7CCC8, #BCAAA4, #A1887F); }
+        .bg-cafe-claro { background: linear-gradient(135deg, #EFEBE9, #D7CCC8, #BCAAA4); }
+        .bg-cafe-escuro { background: linear-gradient(135deg, #5D4037, #4E342E, #3E2723); }
+        .bg-matcha { background: linear-gradient(135deg, #C8E6C9, #A5D6A7, #81C784); }
+        .bg-sakura { background: linear-gradient(135deg, #FCE4EC, #F8BBD9, #F48FB1); }
+        .bg-chai { background: linear-gradient(135deg, #FFF3E0, #FFE0B2, #FFCC80); }
+        .bg-berry { background: linear-gradient(135deg, #F3E5F5, #E1BEE7, #CE93D8); }
+        .bg-chocolate { background: linear-gradient(135deg, #5D4037, #795548, #8D6E63); }
+        .bg-vanilla { background: linear-gradient(135deg, #FFF8E1, #FFECB3, #FFE082); }
+        .bg-mint { background: linear-gradient(135deg, #E0F2F1, #B2DFDB, #80CBC4); }
+        .bg-caramel { background: linear-gradient(135deg, #FFE0B2, #FFCC80, #FFB74D); }
+        .bg-lavender { background: linear-gradient(135deg, #E8EAF6, #C5CAE9, #9FA8DA); }
+        .bg-peach { background: linear-gradient(135deg, #FFECB3, #FFE0B2, #FFCC80); }
+        .bg-rose { background: linear-gradient(135deg, #FFEBEE, #FFCDD2, #EF9A9A); }
+        .bg-honey { background: linear-gradient(135deg, #FFFDE7, #FFF9C4, #FFF59D); }
+        .bg-coconut { background: linear-gradient(135deg, #FAFAFA, #F5F5F5, #EEEEEE); }
+        .bg-taro { background: linear-gradient(135deg, #E1BEE7, #CE93D8, #BA68C8); }
+        .bg-sesame { background: linear-gradient(135deg, #9E9E9E, #757575, #616161); }
+        .bg-yuzu { background: linear-gradient(135deg, #FFFDE7, #FFF9C4, #FFF176); }
+        .bg-redbean { background: linear-gradient(135deg, #EF9A9A, #E57373, #EF5350); }
+        .bg-mochi { background: linear-gradient(135deg, #FCE4EC, #F8BBD9, #F48FB1); }
+        .bg-dorayaki { background: linear-gradient(135deg, #FFE0B2, #FFCC80, #FFB74D); }
+        .bg-taiyaki { background: linear-gradient(135deg, #FFECB3, #FFE082, #FFD54F); }
+        .bg-pudding { background: linear-gradient(135deg, #FFF8E1, #FFECB3, #FFE082); }
+        .bg-cheesecake { background: linear-gradient(135deg, #FFFDE7, #FFF9C4, #FFF59D); }
+        .bg-brownie { background: linear-gradient(135deg, #5D4037, #4E342E, #3E2723); }
+        .bg-cookie { background: linear-gradient(135deg, #D7CCC8, #BCAAA4, #A1887F); }
+        .bg-croissant { background: linear-gradient(135deg, #FFE0B2, #FFCC80, #FFB74D); }
+        .bg-sandwich { background: linear-gradient(135deg, #FFF8E1, #FFECB3, #FFE082); }
+        .bg-onigiri { background: linear-gradient(135deg, #FAFAFA, #F5F5F5, #EEEEEE); }
+        .bg-ramen { background: linear-gradient(135deg, #FFE0B2, #FFCC80, #FFB74D); }
+        .bg-bento { background: linear-gradient(135deg, #FFECB3, #FFE082, #FFD54F); }
+        .bg-smoothie { background: linear-gradient(135deg, #C8E6C9, #A5D6A7, #81C784); }
+        .bg-milkshake { background: linear-gradient(135deg, #FCE4EC, #F8BBD9, #F48FB1); }
+        .bg-soda { background: linear-gradient(135deg, #E3F2FD, #BBDEFB, #90CAF9); }
+        .bg-juice { background: linear-gradient(135deg, #FFF3E0, #FFE0B2, #FFCC80); }
+        .bg-tea { background: linear-gradient(135deg, #E8F5E9, #C8E6C9, #A5D6A7); }
+        .bg-especial { background: linear-gradient(135deg, #F3E5F5, #E1BEE7, #CE93D8); }
+        
+        /* Padrão decorativo sobreposto */
+        .produto-img-container::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.08' fill-rule='evenodd'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        .produto-emoji {
+            font-size: 4rem;
+            z-index: 2;
+            filter: drop-shadow(0 4px 12px rgba(0,0,0,0.15));
+            animation: float-product 3s ease-in-out infinite;
+        }
+        
+        @keyframes float-product {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-8px) rotate(2deg); }
+        }
+        
+        .produto-nome-img {
+            font-family: var(--fonte-titulo);
+            font-weight: 700;
+            color: white;
+            font-size: 0.85rem;
+            margin-top: 8px;
+            z-index: 2;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            text-align: center;
+            padding: 0 10px;
+        }
+        
+        /* Badges */
+        .produto-badges {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            z-index: 3;
+        }
+        
+        .badge {
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+        }
+        
+        .badge-destaque { background: linear-gradient(135deg, var(--amarelo), #f39c12); color: var(--texto-escuro); }
+        .badge-vegan { background: linear-gradient(135deg, var(--verde), #27ae60); color: white; }
+        .badge-novo { background: linear-gradient(135deg, var(--rosa), var(--rosa-escuro)); color: white; }
+        .badge-zero { background: linear-gradient(135deg, var(--azul-claro), #5dade2); color: white; }
+        .badge-sem-gluten { background: linear-gradient(135deg, #9b59b6, #8e44ad); color: white; }
+        .badge-edicao { background: linear-gradient(135deg, #e74c3c, #c0392b); color: white; }
+        
+        /* Info do produto */
+        .produto-info {
+            padding: 20px;
+        }
+        
+        .produto-tags {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .tag {
+            font-size: 0.7rem;
+            padding: 3px 10px;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+        
+        .tag-quente { background: #FFEBEE; color: #c62828; }
+        .tag-gelado { background: #E3F2FD; color: #1565c0; }
+        .tag-doce { background: #FCE4EC; color: #c2185b; }
+        .tag-salgado { background: #FFF3E0; color: #e65100; }
+        .tag-vegan { background: #E8F5E9; color: #2e7d32; }
+        .tag-sem-lactose { background: #FFF8E1; color: #f57f17; }
+        
+        .produto-info h4 {
+            font-family: var(--fonte-titulo);
+            font-size: 1.15rem;
+            color: var(--marrom-escuro);
+            margin-bottom: 6px;
+            line-height: 1.3;
+        }
+        
+        .produto-desc {
+            color: var(--texto-claro);
+            font-size: 0.85rem;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+        
+        .produto-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .produto-preco {
+            font-family: var(--fonte-titulo);
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--verde);
+        }
+        
+        .produto-preco .preco-antigo {
+            font-size: 0.85rem;
+            color: var(--texto-claro);
+            text-decoration: line-through;
+            margin-right: 6px;
+            font-weight: 600;
+        }
+        
+        .btn-add-produto {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--rosa), var(--rosa-escuro));
+            color: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
+            font-size: 1rem;
+        }
+        
+        .btn-add-produto:hover {
+            transform: scale(1.15) rotate(10deg);
+            box-shadow: 0 6px 20px rgba(233, 30, 99, 0.4);
+        }
+        
+        .btn-add-produto.added {
+            background: linear-gradient(135deg, var(--verde), #27ae60);
+            animation: pop-check 0.4s ease;
+        }
+        
+        @keyframes pop-check {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+        
+        /* ============================================
+           SEÇÃO DE COMBOS
+           ============================================ */
+        .combos-section {
+            background: linear-gradient(135deg, var(--marrom-escuro), var(--marrom));
+            border-radius: 28px;
+            padding: 50px 35px;
+            margin: 60px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .combos-section::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(244,208,63,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        
+        .combos-header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .combos-header h3 {
+            font-family: var(--fonte-titulo);
+            font-size: 2rem;
+            color: var(--amarelo-claro);
+            margin-bottom: 10px;
+        }
+        
+        .combos-header p {
+            color: var(--bege-escuro);
+        }
+        
+        .combos-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .combo-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            padding: 30px 25px;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 3px solid transparent;
+        }
+        
+        .combo-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--amarelo);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        
+        .combo-icon {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .combo-card h4 {
+            font-family: var(--fonte-titulo);
+            color: var(--marrom-escuro);
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+        
+        .combo-itens {
+            color: var(--texto-claro);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+        
+        .combo-preco {
+            font-family: var(--fonte-titulo);
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--verde);
+            margin-bottom: 15px;
+        }
+        
+        .combo-preco span {
+            font-size: 0.9rem;
+            color: var(--texto-claro);
+            text-decoration: line-through;
+            margin-right: 8px;
+        }
+        
+        .btn-combo {
+            width: 100%;
+            padding: 12px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--amarelo), #f39c12);
+            color: var(--texto-escuro);
+            border: none;
+            font-family: var(--fonte-titulo);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-combo:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(243, 156, 18, 0.3);
+        }
+        
+        /* ============================================
+           ALERGIAS E INFO
+           ============================================ */
+        .info-diet-section {
+            background: var(--fundo-card);
+            border-radius: 20px;
+            padding: 35px;
+            margin-top: 40px;
+            box-shadow: var(--sombra-suave);
+            border: 2px solid var(--bege);
+        }
+        
+        .info-diet-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            text-align: center;
+        }
+        
+        .diet-item {
+            padding: 15px;
+        }
+        
+        .diet-icon {
+            width: 50px;
+            height: 50px;
+            margin: 0 auto 10px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .diet-item:nth-child(1) .diet-icon { background: #E8F5E9; }
+        .diet-item:nth-child(2) .diet-icon { background: #FFF3E0; }
+        .diet-item:nth-child(3) .diet-icon { background: #E3F2FD; }
+        .diet-item:nth-child(4) .diet-icon { background: #F3E5F5; }
+        
+        .diet-item h5 {
+            font-family: var(--fonte-titulo);
+            color: var(--marrom-escuro);
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+        }
+        
+        .diet-item p {
+            color: var(--texto-claro);
+            font-size: 0.8rem;
+        }
+        
+        /* ============================================
+           RESPONSIVIDADE
+           ============================================ */
+        @media (max-width: 1100px) {
+            .produtos-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        @media (max-width: 850px) {
+            .produtos-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .combos-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+            
+            .info-diet-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .page-hero h2 {
+                font-size: 1.9rem;
+            }
+            
+            .filtros-section {
+                top: 65px;
+            }
+            
+            .categoria-header h3 {
+                font-size: 1.3rem;
+            }
+            
+            .produto-img-wrapper {
+                height: 170px;
+            }
+            
+            .produto-emoji {
+                font-size: 3rem;
+            }
+            
+            .floating-cart {
+                padding: 14px 20px;
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .produtos-grid {
+                grid-template-columns: 1fr;
+                max-width: 320px;
+                margin: 0 auto;
+            }
+            
+            .page-hero h2 {
+                font-size: 1.5rem;
+            }
+            
+            .combos-section {
+                padding: 35px 20px;
+            }
+            
+            .info-diet-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .produto-info h4 {
+                font-size: 1.05rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ============================================
+         HEADER
+         ============================================ -->
+    <header class="site-header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">🐱</span>
+                <h1>Purrfect Manga</h1>
+            </a>
+            <nav class="main-nav">
+                <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="cardapio.html" class="nav-link active">Cardápio</a></li>
+                    <li><a href="sobre.html" class="nav-link">Sobre</a></li>
+                    <li><a href="localizacao.html" class="nav-link">Localização</a></li>
+                    <li><a href="reserva.html" class="nav-link">Reserva</a></li>
+                    <li>
+                        <a href="carrinho.html" class="nav-link cart-link">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count" id="cartCount">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ============================================
+         HERO
+         ============================================ -->
+    <section class="page-hero">
+        <h2>☕ Nosso Cardápio</h2>
+        <p>De cafés artesanais a doces japoneses, cada item é preparado com carinho e uma pitada de magia anime!</p>
+    </section>
+
+    <!-- ============================================
+         FILTROS
+         ============================================ -->
+    <section class="filtros-section">
+        <div class="filtros-container">
+            <button class="filtro-btn active" onclick="filterCategory('todos', this)">
+                <span class="filtro-icon">🍽️</span> Todos
+            </button>
+            <button class="filtro-btn" onclick="filterCategory('cafes', this)">
+                <span class="filtro-icon">☕</span> Cafés
+            </button>
+            <button class="filtro-btn" onclick="filterCategory('chas', this)">
+                <span class="filtro-icon">🍵</span> Chás
+            </button>
+            <button class="filtro-btn" onclick="filterCategory('doces', this)">
+                <span class="filtro-icon">🍰</span> Doces
+            </button>
+            <button class="filtro-btn" onclick="filterCategory('salgados', this)">
+                <span class="filtro-icon">🥐</span> Salgados
+            </button>
+            <button class="filtro-btn" onclick="filterCategory('bebidas', this)">
+                <span class="filtro-icon">🥤</span> Bebidas
+            </button>
+            <button class="filtro-btn" onclick="filterCategory('especiais', this)">
+                <span class="filtro-icon">✨</span> Especiais
+            </button>
+        </div>
+    </section>
+
+    <!-- ============================================
+         CARDÁPIO
+         ============================================ -->
+    <main class="cardapio-container">
+
+        <!-- ========== CAFÉS ========== -->
+        <section class="categoria-section" data-category="cafes">
+            <div class="categoria-header">
+                <div class="categoria-icon" style="background: linear-gradient(135deg, #D7CCC8, #A1887F);">☕</div>
+                <div>
+                    <h3>Cafés Especiais</h3>
+                    <p>Grãos selecionados, torra artesanal e apresentação digna de um shonen</p>
+                </div>
+            </div>
+            <div class="produtos-grid">
+                <!-- Café 1 -->
+                <article class="produto-cardapio">
+                    <div class="produto-img-wrapper">
+                        <div class="produto-img-container bg-cafe">
+                            <span class="produto-emoji">☕🌸</span>
+                            <span class="produto-nome-img">Latte Sakura</span>
+                        </div>
+                        <div class="produto-badges">
+                            <span class="badge badge-destaque">⭐ Top 1</span>
+                        </div>
+                    </div>
+                    <div class="produto-info">
+                        <div class="produto-tags">
+                            <span class="tag tag-quente">Quente</span>
+                            <span class="tag tag-gelado">Gelado</span>
+                        </div>
+                        <h4>Latte de Sakura</h4>
+                        <p class="produto-desc">Espresso com leite vaporizado, xarope de flor de cerejeira e arte de gatinho no topo.</p>
+                        <div class="produto-footer">
+                            <span class="produto-preco">R$ 18,90</span>
+                            <button class="btn-add-produto" onclick="addToCart('Latte de Sakura', 18.90)" aria-label="Adicionar">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Café 2 -->
+                <article class="produto-cardapio">
+                    <div class="produto-img-wrapper">
+                        <div class="produto-img-container bg-cafe-escuro">
+                            <span class="produto-emoji">☕🖤</span>
+                            <span class="produto-nome-img">Espresso Gato Preto</span>
+                        </div>
+                        <div class="produto-badges">
+                            <span class="badge badge-edicao">🔥 Intenso</span>
+                        </div>
+                    </div>
+                    <div class="produto-info">
+                        <div class="produto-tags">
+                            <span class="tag tag-quente">Quente</span>
+                        </div>
+                        <h4>Espresso Gato Preto</h4>
+                        <p class="produto-desc">Blend exclusivo de grãos arábica, notas de cacau e caramelo. Intensidade máxima!</p>
+                        <div class="produto-footer">
+                            <span class="produto-preco">R$ 12,90</span>
+                            <button class="btn-add-produto" onclick="addToCart('Espresso Gato Preto', 12.90)" aria-label="Adicionar">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Café 3 -->
+                <article class="produto-cardapio">
+                    <div class="produto-img-wrapper">
+                        <div class="produto-img-container bg-caramel">
+                            <span class="produto-emoji">🍮☕</span>
+                            <span class="produto-nome-img">Caramel Catpuccino</span>
+                        </div>
+                    </div>
+                    <div class="produto-info">
+                        <div class="produto-tags">
+                            <span class="tag tag-quente">Quente</span>
+                            <span class="tag tag-gelado">Gelado</span>
+                        </div>
+                        <h4>Caramel Catpuccino</h4>
+                        <p class="produto-desc">Cappuccino cremoso com calda de caramelo artesanal e chantilly de baunilha.</p>
+                        <div class="produto-footer">
+                            <span class="produto-preco">R$ 21,90</span>
+                            <button class="btn-add-produto" onclick="addToCart('Caramel Catpuccino', 21.90)" aria-label="Adicionar">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Café 4 -->
+                <article class="produto-cardapio">
+                    <div class="produto-img-wrapper">
+                        <div class="produto-img-container bg-mint">
+                            <span class="produto-emoji">🌿☕</span>
+                            <span class="produto-nome-img">Mint Mocha Neko</span>
+                        </div>
+                        <div class="produto-badges">
+                            <span class="badge badge-novo">✨ Novo</span>
+                        </div>
+                    </div>
+                    <div class="produto-info">
+                        <div class="produto-tags">
+                            <span class="tag tag-gelado">Gelado</span>
+                        </div>
+                        <h4>Mint Mocha Neko</h4>
+                        <p class="produto-desc">Mocha gelado com hortelã fresca, chocolate meio amargo e cobertura de cookies.</p>
+                        <div class="produto-footer">
+                            <span class="produto-preco">R$ 23,90</span>
+                            <button class="btn-add-produto" onclick="addToCart('Mint Mocha Neko', 23.90)" aria-label="Adicionar">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Café 5 -->
+                <article class="produto-cardapio">
+                    <div class="produto-img-wrapper">
+                        <div class="produto-img-container bg-vanilla">
+                            <span class="produto-emoji">🍦☕</span>
+                            <span class="produto-nome-img">Vanilla Paw Latte</span>
+                        </div>
+                    </div>
+                    <div class="produto-info">
+                        <div class="produto-tags">
+                            <span class="tag tag-quente">Quente</span>
+                            <span class="tag tag-gelado">Gelado</span>
+                        </div>
+                        <h4>Vanilla Paw Latte</h4>
+                        <p class="produto-desc">Latte com extrato natural de baunilha, canela em pó e formato de pata na espuma.</p>
+                        <div class="produto-footer">
+                            <span class="produto-preco">R$ 19,90</span>
+                            <button class="btn-add-produto" onclick="addToCart('Vanilla Paw Latte', 19.90)" aria-label="Adicionar">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Café 6 -->
+                <article class="produto-cardapio">
+                    <div class="produto-img-wrapper">
+                        <div class="produto-img-container bg-cafe-claro">
+                            <span class="produto-emoji">🥥☕</span>
+                            <span class="produto-nome-img">Coconut Cold Brew</span>
+                        </div>
+                        <div class="produto-badges">
+                            <span class="badge badge-vegan">🌿 Vegano</span>
+                        </div>
+                    </div>
+                    <div class="produto-info">
+                        <div class="produto-tags">
+                            <span class="tag tag-gelado">Gelado</span>
+                            <span class="tag tag-vegan">Vegano</span>
+                        </div>
+                        <h4>Coconut Cold Brew</h4>
+                        <p class="produto-desc">Cold brew 12h com leite de coco, xarope de ágave e flocos de coco tostado.</p>
+                        <div class="produto-footer">
+                            <span class="produto-preco">R$ 22,90</span>
+                            <button class="btn-add-produto" onclick="addToCart('Coconut Cold Brew', 22.90)" aria-label="Adicionar">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Café 7 -->
+                <article class="produto-cardapio">
+                    <div class="produto-img-wrapper">
+                        <div class="produto-img-container bg-honey">
+                            <span class="produto-emoji">🍯☕</span>
+                            <span class="produto-nome-img">Honey Lavender Latte</span>
+                        </div>
+                    </div>
+                    <div class="produto-info">
+                        <div class="produto-tags">
+                            <span class="tag tag-quente">Quente</span>
+                        </div>
+                        <h4>Honey Lavender Latte</h4>
+                        <p class="produto-desc">Latte com mel orgânico, essência de lavanda e pétalas comestíveis.</p>
+                        <div class="produto-footer">
+                            <span class="produto-preco">R$ 20,90</span>
+                            <button class="btn-add-produto" onclick="addToCart('Honey Lavender Latte', 20.90)" aria-label="Adicionar">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Café 8 -->
+                <article class="produto-cardapio">
+                    <div class="produto-img-wrapper">
+                        <div class="produto-img-container bg-taro">
+                            <span class="produto-emoji">💜☕</span>
+                            <span class="produto-nome-img">Taro Milk Coffee</span>
+                        </div>
+                        <div class="produto-badges">
+                            <span class="badge badge-novo">✨ Novo</span>
+                        </div>
+                    </div>
+                    <div class="produto-info">
+                        <div class="produto-tags">
+                            <span class="tag tag-gelado">Gelado</span>
+                        </div>
+                        <h4>Taro Milk Coffee</h4>
+                        <p class="produto-desc">Café gelado com pasta de taro, leite e bolhas de tapioca. Tendência coreana!</p>
+                        <div class="produto-footer">
+                            <span class="produto-preco">R$ 24,90</span>
+                            <button class="btn-add-produto" onclick="addToCart('Taro Milk Coffee', 24.90)" aria-label="Adicionar">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ========== CHÁS ========== -->
+        <section class="categoria-section" data-category="chas">
+            <div class="categoria-header">
+                <div class="categoria-icon" style="background: linear-gradient(135deg, #C8E6C9, #81C784);">🍵</div>
+                <div>
+                    <h3>Chás e Infusões</h3>
+                    <p>Tradição japonesa em cada xícara, do matcha ao hojicha</p>
+                </div>
+            </div>
+            <div class="produtos-grid">
+                <!-- Chá 1 -->
+                <article class="produto-cardapio">
+                    <div class="produto-img-wrapper">
+                        <div class="produto-img-container bg-matcha">
+                            <span class="produto-emoji">🍵🌿</span>
+                            <span class="produto-nome-img">Matcha Latte Premium</span>
+                        </div>
+                        <div class="produto-badges">
+                            <span class="badge badge-destaque">⭐ Favorito</span>
+                        </div>
+                    </div>
+                    <div class="produto-info">
+                        <div class="produto-tags">
+                            <span class="tag tag-quente">Quente</span>
+                            <span class="tag tag-gelado">Gelado</span>
+                        </div>
+                        <h4>Matcha Latte Premium</h4>
+                        <p class="produto-desc">Matcha ceremonial grade A com leite de amêndoas e mel. Energia zen garantida!</p>
+                        <div class="produto-footer">
+                            <span class="produto-preco">R$ 21,90</span>
+                            <button class="btn-add-produto" onclick="addToCart('Matcha Latte Premium', 21.90)" aria-label="Adicionar">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Chá 2 -->
+                <article class="produto-cardapio">
+                    <div class="produto-img-wrapper">
+                        <div class="produto-img-container bg-sakura">
+                            <span class="produto-emoji">🌸🍵</span>
+                            <span class="produto-nome-img">Sakura Sencha</span>
+                        </div>
+                    </div>
+                    <div class="produto-info">
+                        <div class="produto-tags">
+                            <span class="tag tag-quente">Quente</span>
+                        </div>
+                        <h4>Sakura Sencha</h4>
+                        <p class="produto-desc">Chá verde japonês com pétalas de cerejeira salgadas. Sabor delicado e floral.</p>
+                        <div class="produto-footer">
+                            <span class="produto-preco">R$ 16,90</span>
+                            <button class="btn-add-produto" onclick="addToCart('Sakura Sencha', 16.90)" aria-label="Adicionar">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Chá 3 -->
+                <article class="produto-cardapio">
+                    <div class="produto-img-wrapper">
+                        <div class="produto-img-container bg-chai">
+                            <span class="produto-emoji">🧡🍵</span>
+                            <span class="produto-nome-img">Hojicha Torrado</span>
+                        </div>
+                        <div class="produto-badges">
+                            <span class="badge badge-zero">0️⃣ Zero cafeína</span>
+                        </div>
+                    </div>
+                    <div class="produto-info">
+                        <div class="produto-tags">
+                            <span class="tag tag-quente">Quente</span>
+                        </div>
+                        <h4>Hojicha Torrado</h4>
+                        <p class="produto-desc">Chá verde japonês torrado, com notas de castanha e caramelo. Sem cafeína!</p>
+                        <div class="produto-footer">
+                            <span class="produto-preco">R$ 15,90</span>
+                            <button class="btn-add-produto" onclick="addToCart('Hojicha Torrado', 15.90)" aria-label="Adicionar">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Chá 4 -->
+                <article class="produto-cardapio">
+                    <div class="produto-img-wrapper">
+                        <div class="produto-img-container bg-berry">
+                            <span class="produto-emoji">🫐🍵</span>
+                            <span class="produto-nome-img">Berry Oolong Gato</span>
+                        </div>
+                        <div class="produto-badges">
+                            <span class="badge badge-novo">✨ Novo</span>
+                        </div>
+                    </div>
+                    <div class="produto-info">
+                        <div class="produto-tags">
+                            <span class="tag tag-gelado">Gelado</span>
+                            <span class="tag tag-vegan">Vegano</span>
+                        </div>
+                        <h4>Berry Oolong Gato</h4>
+                        <p class="produto-desc">Chá oolong com frutas vermelhas, gelo de chá e folhas de hortelã fresca.</p>
+                        <div class="produto-footer">
+                            <span class="produto-preco">R$ 18,90</span>
+                            <button class="btn-add-produto" onclick="addToCart('Berry Oolong Gato', 18.90)" aria-label="Adicionar">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Chá 5 -->
+                <article class="produto-cardapio">
+                    <div class="produto-img-wrapper">
+                        <div class="produto-img-container bg-lavender">
+                            <span class="produto-emoji">💜🍵</span>
+                            <span class="produto-nome-img">Lavender Milk Tea</span>
+                        </div>
+                    </div>
+                    <div class="produto-info">
+                        <div class="produto-tags">
+                            <span class="tag tag-quente">Quente</span>
+                            <span class="tag tag-gelado">Gelado</span>
+                        </div>
+                        <h4>Lavender Milk Tea</h4>
+                        <p class="produto-desc">Chá preto com leite, lavanda e perolas de tapioca. Estilo bubble tea!</p>
+                        <div class="produto-footer">
+                            <span class="produto-preco">R$ 19,90</span>
+                            <button class="btn-add-produto" onclick="addToCart('Lavender Milk Tea', 19.90)" aria-label="Adicionar">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Chá 6 -->
+                <article class="produto-cardapio">
+                    <div class="produto-img-wrapper">
+                        <div class="produto-img-container bg-yuzu">
+                            <span class="produto-emoji">🍋🍵</span>
+                            <span class="produto-nome-img">Yuzu Citrus Tea</span>
+                        </div>
+                        <div class="produto-badges">
+                            <span class="badge badge-vegan">🌿 Vegano</span>
+                        </div>
+                    </div>
+                    <div class="produto-info">
+                        <div class="produto-tags">
+                            <span class="tag tag-quente">Quente</span>
+                            <span class="tag tag-gelado">Gelado</span>
+                        </div>
+                        <h4>Yuzu Citrus Tea</h4>
+                        <p class="produto-desc">Chá verde com yuzu japonês, gengibre e mel. Refrescante e revigorante!</p>
+                        <div class="produto-footer">
+                            <span class="produto-preco">R$ 17,90</span>
+                            <button class="btn-add-produto" onclick="addToCart('Yuzu Citrus Tea', 17.90)" aria-label="Adicionar">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ========== DOCES ========== -->
+        <section class="categoria-section" data-category="doces">
+            <div class="categoria-header">
+                <div class="categoria-icon" style="background: linear-gradient(135deg, #FCE4EC, #F48FB1);">🍰</div>
+                <div>
+                    <h3>Doces Japoneses & Sobremesas</h3>
+                    <p>Wagashi tradicionais e criações com cara de anime</p>
+                </div>
+            </div>
+            <div class="produtos-grid">
+                <!-- Doce 1 -->
+                <article class="produto-cardapio">
+                    <div class="produto-img-wrapper">
+                        <div class="produto-img-container bg-matcha">
+                            <span class="produto-emoji">🍰🍵</span>
+                            <span class="produto-nome-img">Matcha Cheesecake</span>
+                        </div>
+                        <div class="produto-badges">
+                            <span class="badge badge-destaque">⭐ Mais Vendido</span>
+                        </div>
+                    </div>
+                    <div class="produto-info">
+                        <div class="produto-tags">
+                            <span class="tag tag-doce">Doce</span>
+                        </div>
+                        <h4>Matcha Cheesecake</h4>
+                        <p class="produto-desc">Cheesecake de matcha com base de oreo, cobertura de chocolate branco e gatinho de fondant.</p>
+                        <div class="produto-footer">
+                            <span class="produto-preco">R$ 24,90</span>
+                            <button class="btn-add-produto" onclick="addToCart('Matcha Cheesecake', 24.90)" aria-label="Adicionar">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Doce 2 -->
+                <article class="produto-cardapio">
+                    <div class="produto-img-wrapper">
+                        <div class="produto-img-container bg-mochi">
+                            <span class="produto-emoji">🍡🌸</span>
+                            <span class="produto-nome-img">Mochi Trio Sakura</span>
+                        </div>
+                        <div class="produto-badges">
+                            <span class="badge badge-vegan">🌿 Vegano</span>
+                            <span class="badge badge-sem-gluten">🌾 Sem Glúten</span>
+                        </div>
+                    </div>
+                    <div class="produto-info">
+                        <div class="produto-tags">
+                            <span class="tag tag-doce">Doce</span>
+                            <span class="tag tag-vegan">Vegano</span>
+                        </div>
+                        <h4>Mochi Trio Sakura</h4>
+                        <p class="produto-desc">3 mochis recheados: pasta de feijão azuki, matcha e creme de sakura. Tradicional!</p>
+                        <div class="produto-footer">
+                            <span class="produto-preco">R$ 19,90</span>
+                            <button class="btn-add-produto" onclick="addToCart('Mochi Trio Sakura', 19.90)" aria-label="Adicionar">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Doce 3 -->
+                <article class="produto-cardapio">
+                    <div class="produto-img-wrapper">
+                        <div class="produto-img-container bg-dorayaki">
+                            <span class="produto-emoji">🥞🍯</span>
+                            <span class="produto-nome-img">Dorayaki Doraemon</span>
+                        </div>
+                    </div>
+                    <div class="produto-info">
+                        <div class="produto-tags">
+                            <span class="tag tag-doce">Doce</span>
+                        </div>
+                        <h4>Dorayaki Doraemon</h4>
+                        <p class="produto-desc">Panquecas japonesas recheadas com pasta de azuki artesanal. Fofinho como o Doraemon!</p>
+                        <div class="produto-footer">
+                            <span class="produto-preco">R$ 16,90</span>
+                            <button class="btn-add-produto" onclick="addToCart('Dorayaki Doraemon', 16.90)" aria-label="Adicionar">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Doce 4 -->
+                <article class="produto-cardapio">
+                    <div class="produto-img-wrapper">
+                        <div class="produto-img-container bg-taiyaki">
+                            <span class="produto-emoji">🐟🍦</span>
+                            <span class="produto-nome-img">Taiyaki Ice Cream</span>
+                        </div>
+                        <div class="produto-badges">
+                            <span class="badge badge-novo">✨ Novo</span>
+                        </div>
+                    </div>
+                    <div class="produto-info">
+                        <div class="produto-tags">
+                            <span class="tag tag-doce">Doce</span>
+                            <span class="tag tag-gelado">Gelado</span>
+                        </div>
+                        <h4>Taiyaki Ice Cream</h4>
+                        <p class="produto-desc">Waffle em formato de peixe recheado com sorvete de matcha, azuki e calda de morango.</p>
+                        <div class="produto-footer">
+                            <span class="produto-preco">R$ 26,90</span>
+                            <button class="btn-add-produto" onclick="addToCart('Taiyaki Ice Cream', 26.90)" aria-label="Adicionar">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Doce 5 -->
+                <article class="produto-cardapio">
+                    <div class="produto-img-wrapper">
+                        <div class="produto-img-container bg-pudding">
+                            <span class="produto-emoji">🍮🐱</span>
+                            <span class="produto-nome-img">Purin Gato Flan</span>
+                        </div>
+                    </div>
+                    <div class="produto-info">
+                        <div class="produto-tags">
+                            <span class="tag tag-doce">Doce</span>
+                        </div>
+                        <h4>Purin Gato Flan</h4>
+                        <p class="produto-desc">Pudim de caramelo japonês com orelhas de chocolate e calda de caramelo salgado.</p>
+                        <div class="produto-footer">
+                            <span class="produto-preco">R$ 18,90</span>
+                            <button class="btn-add-produto" onclick="addToCart('Purin Gato Flan', 18.90)" aria-label="Adicionar">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Doce 6 -->
+                <article class="produto-cardapio">
+                    <div class="produto-img-wrapper">
+                        <div class="produto-img-container bg-sakura">
+                            <span class="produto-emoji">🌸🍰</span>
+                            <span class="produto-nome-img">Sakura Roll Cake</span>
+                        </div>
+                        <div class="produto-badges">
+                            <span class="badge badge-edicao">🌸 Edição Limitada</span>
+                        </div>
+                    </div>
+                    <div class="produto-info">
+                        <div class="produto-tags">
+                            <span class="tag tag-doce">Doce</span>
+                        </div>
+                        <h4>Sakura Roll Cake</h4>
+                        <p class="produto-desc">Rocambole de massa rosa com creme de sakura, morango fresco e pétalas cristalizadas.</p>
+                        <div class="produto-footer">
+                            <span class="produto-preco">R$ 22,90</span>
+                            <button class="btn-add-produto" onclick="addToCart('Sakura Roll Cake', 22.90)" aria-label="Adicionar">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Doce 7 -->
+                <article class="produto-cardapio">
+                    <div class="produto-img-wrapper">
+                        <div class="produto-img-container bg-chocolate">
+                            <span class="produto-emoji">🍫🍰</span>
+                            <span class="produto-nome-img">Black Cat Brownie</span>
+                        </div>
+                    </div>
+                    <div class="produto-info">
+                        <div class="produto-tags">
+                            <span class="tag tag-doce">Doce</span>
+                        </div>
+                        <h4>Black Cat Brownie</h4>
+                        <p class="produto-desc">Brownie de chocolate 70% cacau com ganache, oreo e orelhas de gato de chocolate.</p>
+                        <div class="produto-footer">
+                            <span class="produto-preco">R$ 20,90</span>
+                            <button class="btn-add-produto" onclick="addToCart('Black Cat Brownie', 20.90)" aria-label="Adicionar">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Doce 8 -->
+                <article class="produto-cardapio">
+                    <div class="produto-img-wrapper">
+                        <div class="produto-img-container bg-coconut">
+                            <span class="produto-emoji">🥥🍡</span>
+                            <span class="produto-nome-img">Dango Tricolor</span>
+                        </div>
+                        <div class="produto-badges">
+                            <span class="badge badge-vegan">🌿 Vegano</span>
+                            <span class="badge badge-sem-gluten">🌾 Sem Glúten</span>
+                        </div>
+                    </div>
+                    <div class="produto-info">
+                        <div class="produto-tags">
+                            <span class="tag tag-doce">Doce</span>
+                            <span class="tag tag-vegan">Vegano</span>
+                        </div>
+                        <h4>Dango Tricolor</h4>
+                        <p class="produto-desc">3 bolinhos de arroz glutinoso (rosa, branco, verde) no espeto com calda de shoyu doce.</p>
+                        <div class="produto-footer">
+                            <span class="produto-preco">R$ 15,90</span>
+                            <button class="btn-add-produto" onclick="addToCart('Dango Tricolor', 15.90)" aria-label="Adicionar">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ========== SALGADOS ========== -->
+        <section class="categoria-section" data-category="salgados">
+            <div class="categoria-header">
+                <div class="categoria-icon" style="background: linear-gradient(135deg, #FFE0B2, #FFCC80);">🥐</div>
+                <div>
+                    <h3>Salgados & Lanches</h3>
+                    <p>Para acompanhar o café com sabor e criatividade</p>
+                </div>
+            </div>
+            <div class="produtos-grid">
+                <!-- Salgado 1 -->
+                <article class="produto-cardapio">
+                    <div class="produto-img-wrapper">
+                        <div class="produto-img-container bg-croissant">
+                            <span class="produto-emoji">🥐🍵</span>
+                            <span class="produto-nome-img">Matcha Croissant</span>
+                        </div>
+                        <div class="produto-badges">
+                            <span class="badge badge-destaque">⭐ Criação</span>
+                        </div>
+                    </div>
+                    <div class="produto-info">
+                        <div class="produto-tags">
+                            <span class="tag tag-salgado">Salgado</span>
+                        </div>
+                        <h4>Matcha Croissant</h4>
+                        <p class="produto-desc">Croissant folhado com recheio de matcha e chocolate branco. Crocante por fora, cremoso por dentro!</p>
+                        <div class="produto-footer">
+                            <span class="produto-preco">R$ 16,90</span>
+                            <button class="btn-add-produto" onclick="addToCart('Matcha Croissant', 16.90)" aria-label="Adicionar">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Salgado 2 -->
+                <article class="produto-cardapio">
+                    <div class="produto-img-wrapper">
+                        <div class="produto-img-container bg-onigiri">
+                            <span class="produto-emoji">🍙🐱</span>
+                            <span class="produto-nome-img">Onigiri Gato</span>
+                        </div>
+                    </div>
+                    <div class="produto-info">
+                        <div class="produto-tags">
+                            <span class="tag tag-salgado">Salgado</span>
+                        </div>
+                        <h4>Onigiri Gato</h4>
+                        <p class="produto-desc">Bolinho de arroz em formato de gato com recheio de salmão, atum ou umeboshi. Kawaii e delicioso!</p>
+                        <div class="produto-footer">
+                            <span class="produto-preco">R$ 14,90</span>
+                            <button class="btn-add-produto" onclick="addToCart('Onigiri Gato', 14.90)" aria-label="Adicionar">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Salgado 3 -->
+                <article class="produto-cardapio">
+                    <div class="produto-img-wrapper">
+                        <div class="produto-img-container bg-ramen">
+                            <span class="produto-emoji">🍜🥢</span>
+                            <span class="produto-nome-img">Mini Ramen Especial</span>
+                        </div>
+                        <div class="produto-badges">
+                            <span class="badge badge-novo">✨ Novo</span>
+                        </div>
+                    </div>
+                    <div class="produto-info">
+                        <div class="produto-tags">
+                            <span class="tag tag-salgado">Salgado</span>
+                            <span class="tag tag-quente">Quente</span>
+                        </div>
+                        <h4>Mini Ramen Especial</h4>
+                        <p class="produto-desc">Ramen de missô com narutomaki, ovo mollet, cebolinha e nori. Porção individual perfeita!</p>
+                        <div class="produto-footer">
+                            <span class="produto-preco">R$ 28,90</span>
+                            <button class="btn-add-produto" onclick="addToCart('Mini Ramen Especial', 28.90)" aria-label="Adicionar">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Salgado 4 -->
+                <article class="produto-cardapio">
+                    <div class="produto-img-wrapper">
+                        <div class="produto-img-container bg-sandwich">
+                            <span class="produto-emoji">🥪🍳</span>
+                            <span class="produto-nome-img">Tamago Sando</span>
+                        </div>
+                    </div>
+                    <div class="produto-info">
+                        <div class="produto-tags">
+                            <span class="tag tag-salgado">Salgado</span>
+                        </div>
+                        <h4>Tamago Sando</h4>
+                        <p class="produto-desc">Sanduíche japonês de ovo com maionese caseira, pão de leite super fofo e recheio generoso.</p>
+                        <div class="produto-footer">
+                            <span class="produto-preco">R$ 17,90</span>
+                            <button class="btn-add-produto" onclick="addToCart('Tamago Sando', 17.90)" aria-label="Adicionar">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Salgado 5 -->
+                <article class="produto-cardapio">
+                    <div class="produto-img-wrapper">
+                        <div class="produto-img-container bg-bento">
+                            <span class="produto-emoji">🍱🐱</span>
+                            <span class="produto-nome-img">Bento Gato</span>
+                        </div>
+                        <div class="produto-badges">
+                            <span class="badge badge-destaque">⭐ Completo</span>
+                        </div>
+                    </div>
+                    <div class="produto-info">
+                        <div class="produto-tags">
+                            <span class="tag tag-salgado">Salgado</span>
+                        </div>
+                        <h4>Bento Gato</h4>
+                        <p class="produto-desc">Caixa bento decorada com arroz em formato de gato, frango teriyaki, legumes e frutas.</p>
+                        <div class="produto-footer">
+                            <span class="produto-preco">R$ 32,90</span>
+                            <button class="btn-add-produto" onclick="addToCart('Bento Gato', 32.90)" aria-label="Adicionar">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Salgado 6 -->
+                <article class="produto-cardapio">
+                    <div class="produto-img-wrapper">
+                        <div class="produto-img-container bg-cookie">
+                            <span class="produto-emoji">🍪🧀</span>
+                            <span class="produto-nome-img">Cheese Cat Cookie</span>
+                        </div>
+                    </div>
+                    <div class="produto-info">
+                        <div class="produto-tags">
+                            <span class="tag tag-salgado">Salgado</span>
+                        </div>
+                        <h4>Cheese Cat Cookie</h4>
+                        <p class="produto-desc">Biscoito salgado de queijo em formato de gatinho. Crocante, saboroso e irresistível!</p>
+                        <div class="produto-footer">
+                            <span class="produto-preco">R$ 12,90</span>
+                            <button class="btn-add-produto" onclick="addToCart('Cheese Cat Cookie', 12.90)" aria-label="Adicionar">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ========== BEBIDAS ========== -->
+        <section class="categoria-section" data-category="bebidas">
+            <div class="categoria-header">
+                <div class="categoria-icon" style="background: linear-gradient(135deg, #E3F2FD, #90CAF9);">🥤</div>
+                <div>
+                    <h3>Bebidas Refrescantes</h3>
+                    <p>Smoothies, milkshakes e drinks para todos os gostos</p>
+                </div>
+            </div>
+            <div class="produtos-grid">
+                <!-- Bebida 1 -->
+                <article class="produto-cardapio">
+                    <div class="produto-img-wrapper">
+                        <div class="produto-img-container bg-cookie">
+                            <span class="produto-emoji"> 🍵</span>
+                            <span class="produto-nome-img">Chá gelado</span>
+                        </div>
+                    </div>
+                    <div class="produto-info">
+                        <div class="produto-tags">
+                            <span class="tag tag-salgado">Chá</span>
+                        </div>
+                        <h4>Chá gelado</h4>
+                        <p class="produto-desc">Chá gelado para lhe refrescar nesses dias questes!</p>
+                        <div class="produto-footer">
+                            <span class="produto-preco">R$ 8,90</span>
+                            <button class="btn-add-produto" onclick="addToCart('Cheese Cat Cookie', 12.90)" aria-label="Adicionar">
+                                <i class="fas fa-plus"></i>
+                    </div>
+                </article>
+            </div>
+
+                <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <span class="footer-icon">🐱</span>
+                <h3>Purrfect Manga</h3>
+                <p>Onde cada xícara conta uma história e cada gatinho rouba um pedacinho do seu coração. Venha viver essa experiência única.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Links Rápidos</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="cardapio.html">Cardápio</a></li>
+                    <li><a href="sobre.html">Sobre Nós</a></li>
+                    <li><a href="localizacao.html">Localização</a></li>
+                    <li><a href="reserva.html">Reservas</a></li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <h4>Siga-nos</h4>
+                <p style="color: var(--bege-escuro); font-size: 0.9rem; margin-bottom: 15px;">Acompanhe novidades, fotos dos gatinhos e eventos especiais:</p>
+                <div class="social-icons">
+                    <a href="https://instagram.com/purrfectmanga" target="_blank" rel="noopener" aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://twitter.com/purrfectmanga" target="_blank" rel="noopener" aria-label="Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="https://tiktok.com/@purrfectmanga" target="_blank" rel="noopener" aria-label="TikTok">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>🐾 Purrfect Manga © 2026 — Feito por Maria Gabriela☕🐱</p>
+        </div>
+    </footer>
+
+    </section>
+    </html>

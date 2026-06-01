@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purrfect Manga — Café Estilo Anime com Gatinhos</title>
+    <meta name="description" content="Cafeteria temática anime e mangá com gatinhos em São Paulo. Cafés especiais, doces japoneses e ambiente acolhedor.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Quicksand:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ============================================
+           ESTILOS ADICIONAIS ESPECÍFICOS DO INDEX
+           ============================================ */
+        
+        /* ---- HERO APRIMORADO ---- */
+        .hero {
+            min-height: 92vh;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -10%;
+            right: -5%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(248,187,217,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse-slow 8s ease-in-out infinite;
+        }
+        
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -10%;
+            left: -5%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(180,212,227,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse-slow 8s ease-in-out infinite 4s;
+        }
+        
+        @keyframes pulse-slow {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 30px;
+            animation: fadeInUp 0.8s ease 0.8s both;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-numero {
+            font-family: var(--fonte-titulo);
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--marrom-escuro);
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--texto-claro);
+        }
+        
+        /* Imagem Hero com efeito de flutuação */
+        .hero-image-wrapper {
+            position: relative;
+            animation: float-gentle 6s ease-in-out infinite;
+        }
+        
+        @keyframes float-gentle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .hero-img-main {
+            width: 100%;
+            max-width: 500px;
+            aspect-ratio: 1;
+            background: linear-gradient(145deg, var(--bege) 0%, var(--rosa-pastel) 40%, var(--azul-pastel) 100%);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 
+                0 20px 60px rgba(139, 105, 20, 0.15),
+                inset 0 -10px 30px rgba(255,255,255,0.5);
+            border: 5px solid rgba(255,255,255,0.8);
+            position: relative;
+            margin: 0 auto;
+        }
+        
+        .hero-img-main::before {
+            content: '';
+            position: absolute;
+            inset: -15px;
+            border-radius: 35% 75% 75% 35% / 35% 35% 75% 75%;
+            background: linear-gradient(145deg, var(--rosa), var(--amarelo-claro));
+            opacity: 0.3;
+            z-index: -1;
+            animation: rotate-slow 20s linear infinite;
+        }
+        
+        @keyframes rotate-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .hero-emoji {
+            font-size: 6rem;
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.1));
+            animation: bounce-soft 3s ease-in-out infinite;
+        }
+        
+        @keyframes bounce-soft {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-10px) scale(1.05); }
+        }
+        
+        .hero-img-caption {
+            font-family: var(--fonte-titulo);
+            font-weight: 700;
+            color: var(--marrom-escuro);
+            margin-top: 15px;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+        
+        /* Patas decorativas flutuantes */
+        .floating-paws {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .paw {
+            position: absolute;
+            font-size: 1.8rem;
+            opacity: 0.12;
+            animation: float-random 8s ease-in-out infinite;
+        }
+        
+        .paw:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
+        .paw:nth-child(2) { top: 25%; right: 8%; animation-delay: 1.5s; }
+        .paw:nth-child(3) { top: 60%; left: 8%; animation-delay: 3s; }
+        .paw:nth-child(4) { bottom: 20%; right: 12%; animation-delay: 4.5s; }
+        .paw:nth-child(5) { top: 45%; left: 3%; animation-delay: 6s; }
+        .paw:nth-child(6) { bottom: 35%; right: 5%; animation-delay: 2s; }
+        
+        @keyframes float-random {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-20px) rotate(5deg); }
+            50% { transform: translateY(-10px) rotate(-3deg); }
+            75% { transform: translateY(-25px) rotate(8deg); }
+        }
+        
+        /* ---- SEÇÃO DE DESTAQUES DO CARDÁPIO ---- */
+        .destaques-home {
+            padding: 100px 20px;
+            background: linear-gradient(180deg, var(--fundo-principal) 0%, var(--bege) 50%, var(--fundo-principal) 100%);
+            position: relative;
+        }
+        
+        .destaques-home::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(180deg, var(--fundo-principal), transparent);
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--rosa), var(--rosa-claro));
+            color: var(--texto-escuro);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(248,187,217,0.3);
+        }
+        
+        .section-header h2 {
+            font-family: var(--fonte-titulo);
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--marrom-escuro);
+            margin-bottom: 15px;
+        }
+        
+        .section-header p {
+            color: var(--texto-claro);
+            font-size: 1.1rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        /* Cards de produtos premium */
+        .produtos-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        
+        .produto-card {
+            background: var(--fundo-card);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(139, 105, 20, 0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid transparent;
+            position: relative;
+        }
+        
+        .produto-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(139, 105, 20, 0.15);
+            border-color: var(--rosa);
+        }
+        
+        .produto-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--rosa), var(--amarelo), var(--verde));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+            border-radius: 0 0 24px 24px;
+        }
+        
+        .produto-card:hover::after {
+            transform: scaleX(1);
+        }
+        
+        .produto-img {
+            height: 220px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .produto-img-bg {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            position: relative;
+        }
+        
+        .produto-img-bg.sakura { background: linear-gradient(135deg, #fce4ec, #f8bbd9); }
+        .produto-img-bg.matcha { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); }
+        .produto-img-bg.chai { background: linear-gradient(135deg, #fff3e0, #ffe0b2); }
+        
+        .produto-img-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.2'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+        
+        .produto-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            z-index: 2;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .badge-destaque {
+            background: linear-gradient(135deg, var(--amarelo), #f39c12);
+            color: var(--texto-escuro);
+        }
+        
+        .badge-vegan {
+            background: linear-gradient(135deg, var(--verde), #27ae60);
+            color: white;
+        }
+        
+        .badge-novo {
+            background: linear-gradient(135deg, var(--rosa), var(--rosa-escuro));
+            color: white;
+        }
+        
+        .produto-info {
+            padding: 25px;
+        }
+        
+        .produto-categoria {
+            font-size: 0.8rem;
+            color: var(--texto-claro);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .produto-info h3 {
+            font-family: var(--fonte-titulo);
+            font-size: 1.3rem;
+            color: var(--marrom-escuro);
+            margin-bottom: 10px;
+        }
+        
+        .produto-desc {
+            color: var(--texto-claro);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .produto-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .produto-preco {
+            font-family: var(--fonte-titulo);
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--verde);
+        }
+        
+        .produto-preco span {
+            font-size: 0.9rem;
+            color: var(--texto-claro);
+            font-weight: 600;
+        }
+        
+        .btn-add-cart {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--rosa), var(--rosa-escuro));
+            color: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
+        }
+        
+        .btn-add-cart:hover {
+            transform: scale(1.15) rotate(10deg);
+            box-shadow: 0 6px 20px rgba(233, 30, 99, 0.4);
+        }
+        
+        .btn-add-cart:active {
+            transform: scale(0.95);
+        }
+        
+        /* ---- SEÇÃO EXPERIÊNCIA (SOBRE RÁPIDO) ---- */
+        .experiencia {
+            padding: 100px 20px;
+            background: linear-gradient(135deg, var(--marrom-escuro) 0%, var(--marrom) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .experiencia::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(244,208,63,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        
+        .experiencia-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .experiencia-texto .section-tag {
+            background: rgba(255,255,255,0.15);
+            color: var(--amarelo-claro);
+            backdrop-filter: blur(10px);
+        }
+        
+        .experiencia-texto h2 {
+            font-family: var(--fonte-titulo);
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--bege);
+            margin: 15px 0 20px;
+            line-height: 1.2;
+        }
+        
+        .experiencia-texto p {
+            color: var(--bege-escuro);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .experiencia-features {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 25px 0;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: var(--bege);
+        }
+        
+        .feature-icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .feature-text {
+            font-weight: 600;
+        }
+        
+        .experiencia-imagem {
+            position: relative;
+        }
+        
+        .experiencia-img-main {
+            width: 100%;
+            aspect-ratio: 4/5;
+            max-width: 450px;
+            margin: 0 auto;
+            background: linear-gradient(145deg, rgba(248,187,217,0.3), rgba(180,212,227,0.3));
+            border-radius: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid rgba(255,255,255,0.2);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .experiencia-img-main::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 50%, rgba(92,64,51,0.3) 100%);
+        }
+        
+        .experiencia-emoji {
+            font-size: 8rem;
+            z-index: 2;
+            animation: float-gentle 5s ease-in-out infinite;
+        }
+        
+        .experiencia-caption {
+            font-family: var(--fonte-titulo);
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+            z-index: 2;
+            margin-top: 10px;
+        }
+        
+        /* Cards flutuantes sobre a imagem */
+        .float-card {
+            position: absolute;
+            background: rgba(255,255,255,0.95);
+            padding: 12px 18px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: float-card 4s ease-in-out infinite;
+            z-index: 3;
+        }
+        
+        .float-card:nth-child(2) {
+            top: 10%;
+            right: -10px;
+            animation-delay: 0s;
+        }
+        
+        .float-card:nth-child(3) {
+            bottom: 20%;
+            left: -20px;
+            animation-delay: 2s;
+        }
+        
+        @keyframes float-card {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .float-card-icon {
+            font-size: 1.5rem;
+        }
+        
+        .float-card-text {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--marrom-escuro);
+        }
+        
+        .float-card-text span {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--texto-claro);
+            font-weight: 500;
+        }
+        
+        /* ---- SEÇÃO GATINHOS ---- */
+        .gatinhos-section {
+            padding: 100px 20px;
+            background: linear-gradient(180deg, var(--fundo-principal) 0%, var(--rosa-pastel) 100%);
+            text-align: center;
+        }
+        
+        .gatinhos-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            max-width: 1000px;
+            margin: 50px auto 0;
+        }
+        
+        .gato-card {
+            background: var(--fundo-card);
+            border-radius: 24px;
+            padding: 30px 20px;
+            box-shadow: 0 8px 25px rgba(139, 105, 20, 0.06);
+            transition: all 0.4s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .gato-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--rosa), var(--amarelo));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+        
+        .gato-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(139, 105, 20, 0.12);
+            border-color: var(--rosa);
+        }
+        
+        .gato-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .gato-avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            position: relative;
+        }
+        
+        .gato-avatar::after {
+            content: '';
+            position: absolute;
+            inset: -5px;
+            border-radius: 50%;
+            border: 3px dashed var(--rosa);
+            animation: spin-slow 15s linear infinite;
+        }
+        
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .gato-avatar.momo { background: linear-gradient(135deg, #ffe0b2, #ffcc80); }
+        .gato-avatar.luna { background: linear-gradient(135deg, #e1bee7, #ce93d8); }
+        .gato-avatar.kuro { background: linear-gradient(135deg, #b0bec5, #90a4ae); }
+        .gato-avatar.sakura { background: linear-gradient(135deg, #f8bbd9, #f48fb1); }
+        
+        .gato-card h4 {
+            font-family: var(--fonte-titulo);
+            color: var(--marrom-escuro);
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .gato-card .gato-raca {
+            font-size: 0.8rem;
+            color: var(--texto-claro);
+            margin-bottom: 10px;
+        }
+        
+        .gato-card .gato-desc {
+            font-size: 0.85rem;
+            color: var(--texto-medio);
+            line-height: 1.5;
+        }
+        
+        .gato-tag {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        
+        .tag-dorminhoco { background: var(--azul-pastel); color: #1565c0; }
+        .tag-brincalhao { background: var(--rosa-pastel); color: #c2185b; }
+        .tag-fofo { background: var(--amarelo-pastel); color: #e65100; }
+        .tag-curioso { background: var(--verde-pastel); color: #2e7d32; }
+        
+        /* ---- SEÇÃO DEPOIMENTOS ---- */
+        .depoimentos {
+            padding: 100px 20px;
+            background: var(--bege);
+        }
+        
+        .depoimentos-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1100px;
+            margin: 50px auto 0;
+        }
+        
+        .depoimento-card {
+            background: var(--fundo-card);
+            padding: 35px 30px;
+            border-radius: 24px;
+            box-shadow: 0 8px 30px rgba(139, 105, 20, 0.06);
+            position: relative;
+            transition: all 0.4s ease;
+            border: 2px solid transparent;
+        }
+        
+        .depoimento-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(139, 105, 20, 0.1);
+            border-color: var(--azul-claro);
+        }
+        
+        .depoimento-card::before {
+            content: '"';
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            font-family: Georgia, serif;
+            font-size: 4rem;
+            color: var(--rosa);
+            opacity: 0.3;
+            line-height: 1;
+        }
+        
+        .depoimento-stars {
+            color: var(--amarelo);
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+        
+        .depoimento-texto {
+            color: var(--texto-medio);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        
+        .depoimento-autor {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .autor-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--rosa), var(--amarelo-claro));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--marrom-escuro);
+        }
+        
+        .autor-info h5 {
+            font-family: var(--fonte-titulo);
+            color: var(--marrom-escuro);
+            font-size: 0.95rem;
+        }
+        
+        .autor-info span {
+            font-size: 0.8rem;
+            color: var(--texto-claro);
+        }
+        
+        /* ---- SEÇÃO CTA (CALL TO ACTION) ---- */
+        .cta-section {
+            padding: 100px 20px;
+            background: linear-gradient(135deg, var(--rosa-pastel) 0%, var(--azul-pastel) 50%, var(--amarelo-pastel) 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            left: -100px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        
+        .cta-section::after {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            right: -100px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        
+        .cta-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .cta-content h2 {
+            font-family: var(--fonte-titulo);
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--marrom-escuro);
+            margin-bottom: 20px;
+        }
+        
+        .cta-content p {
+            color: var(--texto-medio);
+            font-size: 1.15rem;
+            margin-bottom: 35px;
+            line-height: 1.7;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn-cta-primary {
+            background: linear-gradient(135deg, var(--marrom), var(--marrom-escuro));
+            color: white;
+            padding: 16px 40px;
+            font-size: 1.1rem;
+            box-shadow: 0 8px 25px rgba(92, 64, 51, 0.3);
+        }
+        
+        .btn-cta-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(92, 64, 51, 0.4);
+        }
+        
+        .btn-cta-secondary {
+            background: white;
+            color: var(--marrom-escuro);
+            padding: 16px 40px;
+            font-size: 1.1rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            border: 2px solid var(--bege-escuro);
+        }
+        
+        .btn-cta-secondary:hover {
+            background: var(--fundo-principal);
+            transform: translateY(-3px);
+        }
+        
+        /* ---- INFO RÁPIDA (HORÁRIO/ENDEREÇO) ---- */
+        .info-rapida {
+            padding: 60px 20px;
+            background: var(--fundo-card);
+            border-top: 1px solid var(--bege-escuro);
+            border-bottom: 1px solid var(--bege-escuro);
+        }
+        
+        .info-rapida-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .info-rapida-item {
+            padding: 20px;
+        }
+        
+        .info-rapida-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 15px;
+            background: linear-gradient(135deg, var(--bege), var(--rosa-pastel));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 15px rgba(139, 105, 20, 0.08);
+        }
+        
+        .info-rapida-item h4 {
+            font-family: var(--fonte-titulo);
+            color: var(--marrom-escuro);
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+        
+        .info-rapida-item p {
+            color: var(--texto-claro);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        
+        .info-rapida-item .destaque {
+            color: var(--verde);
+            font-weight: 700;
+        }
+        
+        /* ============================================
+           RESPONSIVIDADE DO INDEX
+           ============================================ */
+        @media (max-width: 992px) {
+            .produtos-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .experiencia-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .experiencia-imagem {
+                order: -1;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+            
+            .gatinhos-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .depoimentos-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .info-rapida-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                padding: 40px 15px;
+                min-height: auto;
+            }
+            
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                text-align: center;
+            }
+            
+            .hero-text h2 {
+                font-size: 2rem;
+            }
+            
+            .hero-stats {
+                justify-content: center;
+            }
+            
+            .hero-image-wrapper {
+                order: -1;
+            }
+            
+            .hero-img-main {
+                max-width: 280px;
+                margin: 0 auto;
+            }
+            
+            .hero-emoji {
+                font-size: 4rem;
+            }
+            
+            .section-header h2 {
+                font-size: 1.8rem;
+            }
+            
+            .produtos-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+            }
+            
+            .experiencia-texto h2 {
+                font-size: 1.8rem;
+            }
+            
+            .float-card {
+                display: none;
+            }
+            
+            .gatinhos-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+            
+            .gato-card {
+                padding: 20px 15px;
+            }
+            
+            .gato-avatar {
+                width: 70px;
+                height: 70px;
+                font-size: 2.2rem;
+            }
+            
+            .depoimentos-grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+            }
+            
+            .cta-content h2 {
+                font-size: 1.8rem;
+            }
+            
+            .info-rapida-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn-cta-primary,
+            .btn-cta-secondary {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-text h2 {
+                font-size: 1.6rem;
+            }
+            
+            .hero-stats {
+                gap: 20px;
+            }
+            
+            .stat-numero {
+                font-size: 1.5rem;
+            }
+            
+            .gatinhos-grid {
+                grid-template-columns: 1fr;
+                max-width: 300px;
+            }
+            
+            .section-header h2 {
+                font-size: 1.5rem;
+            }
+        }
+        
+        /* Animação de entrada suave para seções */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .fade-in-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- ============================================
+         HEADER / NAVEGAÇÃO
+         ============================================ -->
+    <header class="site-header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">🐱</span>
+                <h1>Purrfect Manga</h1>
+            </a>
+            <nav class="main-nav">
+                <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="nav-link active">Home</a></li>
+                    <li><a href="cardapio.html" class="nav-link">Cardápio</a></li>
+                    <li><a href="sobre.html" class="nav-link">Sobre</a></li>
+                    <li><a href="localizacao.html" class="nav-link">Localização</a></li>
+                    <li><a href="reserva.html" class="nav-link">Reserva</a></li>
+                    <li>
+                        <a href="carrinho.html" class="nav-link cart-link">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count" id="cartCount">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ============================================
+         HERO SECTION
+         ============================================ -->
+    <section class="hero">
+        <div class="floating-paws">
+            <span class="paw">🐾</span>
+            <span class="paw">🐾</span>
+            <span class="paw">🐾</span>
+            <span class="paw">🐾</span>
+            <span class="paw">🐾</span>
+            <span class="paw">🐾</span>
+        </div>
+        
+        <div class="hero-content">
+            <div class="hero-text">
+                <span class="hero-badge">🌸 Bem-vindo ao mundo dos gatinhos!</span>
+                <h2>Onde Café Encontra Anime</h2>
+                <p>Um refúgio acolhedor onde você pode saborear cafés especiais enquanto mergulha no universo dos mangás, cercado por gatinhos adoráveis e uma atmosfera que mistura o charme do Japão com o aconchego de casa.</p>
+                
+                <div class="hero-buttons">
+                    <a href="cardapio.html" class="btn btn-primary">
+                        <i class="fas fa-utensils" style="margin-right: 8px;"></i>
+                        Ver Cardápio
+                    </a>
+                    <a href="reserva.html" class="btn btn-secondary">
+                        <i class="fas fa-calendar-check" style="margin-right: 8px;"></i>
+                        Reservar Mesa
+                    </a>
+                </div>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-numero">50+</span>
+                        <span class="stat-label">Mangás</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-numero">12</span>
+                        <span class="stat-label">Gatinhos</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-numero">4.9</span>
+                        <span class="stat-label">Avaliação</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-image-wrapper">
+                <div class="hero-img-main">
+                    <span class="hero-emoji">☕🐱</span>
+                    <p class="hero-img-caption">Café + Gatinhos + Mangá</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         INFO RÁPIDA
+         ============================================ -->
+    <section class="info-rapida">
+        <div class="info-rapida-grid">
+            <div class="info-rapida-item">
+                <div class="info-rapida-icon">⏰</div>
+                <h4>Horário de Funcionamento</h4>
+                <p>Segunda a Sexta: <span class="destaque">8h às 22h</span><br>
+                Sábado e Domingo: <span class="destaque">9h às 23h</span></p>
+            </div>
+            <div class="info-rapida-item">
+                <div class="info-rapida-icon">📍</div>
+                <h4>Onde Estamos</h4>
+                <p>Rua dos Gatinhos, 42<br>
+                Bairro Otaku — São Paulo/SP<br>
+                <span class="destaque">Próximo à estação Liberdade</span></p>
+            </div>
+            <div class="info-rapida-item">
+                <div class="info-rapida-icon">📱</div>
+                <h4>Fale Conosco</h4>
+                <p>(11) 98765-4321<br>
+                @purrfectmanga<br>
+                <span class="destaque">Delivery disponível</span></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         DESTAQUES DO CARDÁPIO
+         ============================================ -->
+    <section class="destaques-home fade-in-section">
+        <div class="section-header">
+            <span class="section-tag">✨ Mais Pedidos</span>
+            <h2>Especialidades da Casa</h2>
+            <p>Delícias que combinam o melhor da cultura japonesa com o aconchego de um café brasileiro</p>
+        </div>
+        
+        <div class="produtos-grid">
+            <!-- Produto 1 -->
+            <article class="produto-card">
+                <div class="produto-img">
+                    <div class="produto-img-bg sakura">
+                        <span style="z-index:2">☕🌸</span>
+                    </div>
+                    <span class="produto-badge badge-destaque">⭐ Mais Pedido</span>
+                </div>
+                <div class="produto-info">
+                    <span class="produto-categoria">Bebida Especial</span>
+                    <h3>Latte de Sakura</h3>
+                    <p class="produto-desc">Café latte artesanal com toque de flor de cerejeira e arte de gatinho no topo. Uma experiência visual e gustativa única.</p>
+                    <div class="produto-footer">
+                        <span class="produto-preco">R$ 18,90</span>
+                        <button class="btn-add-cart" onclick="addToCart('Latte de Sakura', 18.90)" aria-label="Adicionar ao carrinho">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </article>
+            
+            <!-- Produto 2 -->
+            <article class="produto-card">
+                <div class="produto-img">
+                    <div class="produto-img-bg matcha">
+                        <span style="z-index:2">🍰🍵</span>
+                    </div>
+                    <span class="produto-badge badge-vegan">🌿 Vegano</span>
+                </div>
+                <div class="produto-info">
+                    <span class="produto-categoria">Sobremesa</span>
+                    <h3>Bolo de Matcha</h3>
+                    <p class="produto-desc">Bolo fofo de chá verde japonês com cobertura de gatinho em chantilly de baunilha. Sem lactose e sem glúten.</p>
+                    <div class="produto-footer">
+                        <span class="produto-preco">R$ 24,90</span>
+                        <button class="btn-add-cart" onclick="addToCart('Bolo de Matcha', 24.90)" aria-label="Adicionar ao carrinho">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </article>
+            
+            <!-- Produto 3 -->
+            <article class="produto-card">
+                <div class="produto-img">
+                    <div class="produto-img-bg chai">
+                        <span style="z-index:2">🍵🐾</span>
+                    </div>
+                    <span class="produto-badge badge-novo">✨ Novidade</span>
+                </div>
+                <div class="produto-info">
+                    <span class="produto-categoria">Chá Especial</span>
+                    <h3>Chá de Gatinho</h3>
+                    <p class="produto-desc">Blend exclusivo de ervas com formato de pata de gato. Aromas de lavanda, camomila e um toque de mel.</p>
+                    <div class="produto-footer">
+                        <span class="produto-preco">R$ 16,90</span>
+                        <button class="btn-add-cart" onclick="addToCart('Chá de Gatinho', 16.90)" aria-label="Adicionar ao carrinho">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </article>
+        </div>
+        
+        <div style="text-align: center; margin-top: 50px;">
+            <a href="cardapio.html" class="btn btn-primary" style="padding: 14px 40px;">
+                Ver Cardápio Completo
+                <i class="fas fa-arrow-right" style="margin-left: 8px;"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- ============================================
+         EXPERIÊNCIA / SOBRE RÁPIDO
+         ============================================ -->
+    <section class="experiencia fade-in-section">
+        <div class="experiencia-container">
+            <div class="experiencia-texto">
+                <span class="section-tag">💫 A Experiência</span>
+                <h2>Mais que um Café, Um Mundo à Parte</h2>
+                <p>No Purrfect Manga, cada detalhe foi pensado para criar uma experiência única. Nosso espaço combina a estética acolhedora dos cafés japoneses com a paixão brasileira por café de qualidade.</p>
+                <p>Enquanto saboreia nossas especialidades, você pode folhear mais de 50 títulos de mangá, interagir com nossos 12 gatinhos resgatados e ainda participar de eventos temáticos toda semana.</p>
+                
+                <div class="experiencia-features">
+                    <div class="feature-item">
+                        <div class="feature-icon">📚</div>
+                        <span class="feature-text">Biblioteca com 50+ mangás e novels</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🐱</div>
+                        <span class="feature-text">Espaço cat-friendly com 12 gatinhos</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🎨</div>
+                        <span class="feature-text">Canto dos artistas — desenhe seu próprio mangá</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🎌</div>
+                        <span class="feature-text">Decoração autêntica trazida do Japão</span>
+                    </div>
+                </div>
+                
+                <a href="sobre.html" class="btn btn-secondary" style="margin-top: 10px;">
+                    Conheça Nossa História
+                    <i class="fas fa-arrow-right" style="margin-left: 8px;"></i>
+                </a>
+            </div>
+            
+            <div class="experiencia-imagem">
+                <div class="experiencia-img-main">
+                    <span class="experiencia-emoji">📖🐱☕</span>
+                    <p class="experiencia-caption">Seu momento especial</p>
+                </div>
+                <div class="float-card">
+                    <span class="float-card-icon">⭐</span>
+                    <div class="float-card-text">
+                        4.9/5
+                        <span>2.500+ avaliações</span>
+                    </div>
+                </div>
+                <div class="float-card">
+                    <span class="float-card-icon">🏆</span>
+                    <div class="float-card-text">
+                        Top 10
+                        <span>Cafés de SP 2026</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         GATINHOS DA CASA
+         ============================================ -->
+    <section class="gatinhos-section fade-in-section">
+        <div class="section-header">
+            <span class="section-tag">🐾 Nossos Estrelas</span>
+            <h2>Conheça os Gatinhos</h2>
+            <p>Cada um tem sua personalidade única e está ansioso para receber seu carinho</p>
+        </div>
+        
+        <div class="gatinhos-grid">
+            <div class="gato-card">
+                <div class="gato-avatar momo">🐱</div>
+                <h4>Momo</h4>
+                <p class="gato-raca">Maine Coon</p>
+                <p class="gato-desc">O líder da turma. Adora dormir em cima dos mangás e receber carinho na barriga.</p>
+                <span class="gato-tag tag-dorminhoco">😴 Dorminhoco</span>
+            </div>
+            
+            <div class="gato-card">
+                <div class="gato-avatar luna">🐱</div>
+                <h4>Luna</h4>
+                <p class="gato-raca">Siamês</p>
+                <p class="gato-desc">A mais falante da casa. Mia quando quer café (ou atenção) e adora brincar com barbantes.</p>
+                <span class="gato-tag tag-brincalhao">🎾 Brincalhona</span>
+            </div>
+            
+            <div class="gato-card">
+                <div class="gato-avatar kuro">🐱</div>
+                <h4>Kuro</h4>
+                <p class="gato-raca">Bombaim</p>
+                <p class="gato-desc">O misterioso. Aparece do nada quando sente cheiro de comida. Especialista em olhares de julgamento.</p>
+                <span class="gato-tag tag-fofo">🖤 Fofo</span>
+            </div>
+            
+            <div class="gato-card">
+                <div class="gato-avatar sakura">🐱</div>
+                <h4>Sakura</h4>
+                <p class="gato-raca">Ragdoll</p>
+                <p class="gato-desc">A princesa. Ama sentar no colo dos clientes enquanto eles leem. Super meiga e companheira.</p>
+                <span class="gato-tag tag-curioso">👀 Curiosa</span>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px;">
+            <a href="sobre.html#gatinhos" class="btn btn-primary" style="background: linear-gradient(135deg, var(--rosa), var(--rosa-escuro));">
+                Ver Todos os Gatinhos
+                <i class="fas fa-paw" style="margin-left: 8px;"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- ============================================
+         DEPOIMENTOS
+         ============================================ -->
+    <section class="depoimentos fade-in-section">
+        <div class="section-header">
+            <span class="section-tag">💬 O que Dizem</span>
+            <h2>Depoimentos dos Clientes</h2>
+            <p>Experiências reais de quem já visitou o Purrfect Manga</p>
+        </div>
+        
+        <div class="depoimentos-grid">
+            <div class="depoimento-card">
+                <div class="depoimento-stars">★★★★★</div>
+                <p class="depoimento-texto">"Lugar incrível! O latte de sakura é divino e o Momo dormiu no meu colo a tarde inteira. Já marquei a próxima visita!"</p>
+                <div class="depoimento-autor">
+                    <div class="autor-avatar">A</div>
+                    <div class="autor-info">
+                        <h5>Ana Carolina</h5>
+                        <span>Visitante frequente</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="depoimento-card">
+                <div class="depoimento-stars">★★★★★</div>
+                <p class="depoimento-texto">"Levei meus pais e eles adoraram! A decoração é elegante, o café é de primeira e os gatinhos conquistaram todo mundo. Perfeito para todas as idades."</p>
+                <div class="depoimento-autor">
+                    <div class="autor-avatar">R</div>
+                    <div class="autor-info">
+                        <h5>Ricardo Mendes</h5>
+                        <span>Primeira visita</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="depoimento-card">
+                <div class="depoimento-stars">★★★★★</div>
+                <p class="depoimento-texto">"Como fã de anime, esse é meu lugar favorito em SP. A biblioteca de mangá é impecável e o bolo de matcha é o melhor que já provei!"</p>
+                <div class="depoimento-autor">
+                    <div class="autor-avatar">J</div>
+                    <div class="autor-info">
+                        <h5>Julia Nakamura</h5>
+                        <span>Otaku de carteirinha</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         CALL TO ACTION
+         ============================================ -->
+    <section class="cta-section fade-in-section">
+        <div class="cta-content">
+            <span class="section-tag" style="background: rgba(255,255,255,0.3); color: var(--marrom-escuro);">🎉 Não Perca!</span>
+            <h2>Pronto para Viver Essa Experiência?</h2>
+            <p>Seja para um café rápido, uma tarde de leitura ou um encontro especial, o Purrfect Manga está de portas abertas (e bigodes esperando) para você.</p>
+            <div class="cta-buttons">
+                <a href="reserva.html" class="btn btn-cta-primary">
+                    <i class="fas fa-calendar-alt" style="margin-right: 8px;"></i>
+                    Reservar Agora
+                </a>
+                <a href="cardapio.html" class="btn btn-cta-secondary">
+                    <i class="fas fa-utensils" style="margin-right: 8px;"></i>
+                    Explorar Cardápio
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <span class="footer-icon">🐱</span>
+                <h3>Purrfect Manga</h3>
+                <p>Onde cada xícara conta uma história e cada gatinho rouba um pedacinho do seu coração. Venha viver essa experiência única.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Links Rápidos</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="cardapio.html">Cardápio</a></li>
+                    <li><a href="sobre.html">Sobre Nós</a></li>
+                    <li><a href="localizacao.html">Localização</a></li>
+                    <li><a href="reserva.html">Reservas</a></li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <h4>Siga-nos</h4>
+                <p style="color: var(--bege-escuro); font-size: 0.9rem; margin-bottom: 15px;">Acompanhe novidades, fotos dos gatinhos e eventos especiais:</p>
+                <div class="social-icons">
+                    <a href="https://instagram.com/purrfectmanga" target="_blank" rel="noopener" aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://twitter.com/purrfectmanga" target="_blank" rel="noopener" aria-label="Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="https://tiktok.com/@purrfectmanga" target="_blank" rel="noopener" aria-label="TikTok">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>🐾 Purrfect Manga © 2026 — Feito por Maria Gabriela☕🐱</p>
+        </div>
+    </footer>
+
+    <!-- ============================================
+         SCRIPTS
+         ============================================ -->
+    <script>
+        // ---- MENU MOBILE ----
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            menuToggle.classList.toggle('active');
+            document.body.style.overflow = navMenu.classList.contains('active') ? 'hidden' : '';
+        });
+        
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                menuToggle.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+        
+        // ---- CARRINHO ----
+        let cart = JSON.parse(localStorage.getItem('purrfectCart')) || [];
+        updateCartCount();
+        
+        function addToCart(name, price) {
+            const existingItem = cart.find(item => item.name === name);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ name, price, quantity: 1 });
+            }
+            
+            localStorage.setItem('purrfectCart', JSON.stringify(cart));
+            updateCartCount();
+            
+            // Feedback visual
+            const btn = event.target.closest('.btn-add-cart');
+            btn.style.transform = 'scale(1.3) rotate(20deg)';
+            btn.innerHTML = '<i class="fas fa-check"></i>';
+            btn.style.background = 'linear-gradient(135deg, var(--verde), #27ae60)';
+            
+            setTimeout(() => {
+                btn.style.transform = '';
+                btn.innerHTML = '<i class="fas fa-plus"></i>';
+                btn.style.background = '';
+            }, 800);
+        }
+        
+        function updateCartCount() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = count;
+        }
+        
+        // ---- ANIMAÇÃO DE ENTRADA (SCROLL) ----
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.fade-in-section').forEach(section => {
+            observer.observe(section);
+        });
+        
+        // ---- HEADER SCROLL EFFECT ----
+        let lastScroll = 0;
+        const header = document.querySelector('.site-header');
+        
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                header.style.boxShadow = '0 4px 20px rgba(139, 105, 20, 0.15)';
+            } else {
+                header.style.boxShadow = '';
+            }
+            
+            lastScroll = currentScroll;
+        });
+    </script>
+</body>
+</html>

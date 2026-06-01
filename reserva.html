@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservas — Purrfect Manga</title>
+    <meta name="description" content="Reserve sua mesa, evento ou grupo na Purrfect Manga. Escolha data, horário e viva a experiência.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Quicksand:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ============================================
+           ESTILOS ESPECÍFICOS — RESERVAS
+           ============================================ */
+        
+        /* Hero */
+        .page-hero {
+            background: linear-gradient(135deg, var(--rosa-pastel) 0%, var(--bege-claro) 40%, var(--azul-pastel) 100%);
+            padding: 60px 20px 50px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-hero::before {
+            content: '📅';
+            position: absolute;
+            font-size: 15rem;
+            opacity: 0.06;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .page-hero h2 {
+            font-family: var(--fonte-titulo);
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: var(--marrom-escuro);
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .page-hero p {
+            color: var(--texto-claro);
+            font-size: 1.05rem;
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* ============================================
+           ABAS DE TIPO DE RESERVA
+           ============================================ */
+        .reserva-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px 80px;
+        }
+        
+        .tipo-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            background: var(--bege);
+            padding: 8px;
+            border-radius: 20px;
+            box-shadow: inset 0 2px 8px rgba(139,105,20,0.06);
+        }
+        
+        .tipo-tab {
+            flex: 1;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 14px;
+            font-family: var(--fonte-titulo);
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--texto-claro);
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tipo-tab:hover {
+            background: rgba(255,255,255,0.5);
+            color: var(--marrom-escuro);
+        }
+        
+        .tipo-tab.active {
+            background: linear-gradient(135deg, var(--rosa), var(--rosa-escuro));
+            color: white;
+            box-shadow: 0 6px 20px rgba(233,30,99,0.3);
+            transform: translateY(-2px);
+        }
+        
+        .tipo-tab i {
+            font-size: 1.1rem;
+        }
+        
+        /* ============================================
+           CONTEÚDO DAS ABAS
+           ============================================ */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* ============================================
+           CARD PRINCIPAL DE RESERVA
+           ============================================ */
+        .reserva-card {
+            background: var(--fundo-card);
+            border-radius: 28px;
+            box-shadow: var(--sombra-media);
+            overflow: hidden;
+            border: 2px solid var(--bege);
+        }
+        
+        .reserva-card-header {
+            background: linear-gradient(135deg, var(--bege), var(--rosa-pastel));
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .reserva-card-header .header-icon {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            display: block;
+            animation: bounce-soft 2s ease-in-out infinite;
+        }
+        
+        .reserva-card-header h3 {
+            font-family: var(--fonte-titulo);
+            font-size: 1.5rem;
+            color: var(--marrom-escuro);
+            margin-bottom: 5px;
+        }
+        
+        .reserva-card-header p {
+            color: var(--texto-claro);
+            font-size: 0.95rem;
+        }
+        
+        .reserva-card-body {
+            padding: 35px;
+        }
+        
+        /* ============================================
+           CALENDÁRIO VISUAL
+           ============================================ */
+        .calendario-section {
+            margin-bottom: 30px;
+        }
+        
+        .calendario-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .calendario-mes {
+            font-family: var(--fonte-titulo);
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--marrom-escuro);
+        }
+        
+        .calendario-nav {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .cal-nav-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            border: 2px solid var(--bege-escuro);
+            background: white;
+            color: var(--marrom-escuro);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+        
+        .cal-nav-btn:hover {
+            background: var(--rosa);
+            border-color: var(--rosa);
+            color: white;
+            transform: scale(1.1);
+        }
+        
+        /* Grid do calendário */
+        .calendario-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+        }
+        
+        .cal-dia-label {
+            text-align: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--texto-claro);
+            text-transform: uppercase;
+            padding: 10px 0;
+        }
+        
+        .cal-dia {
+            aspect-ratio: 1;
+            border-radius: 14px;
+            border: 2px solid transparent;
+            background: var(--bege-claro);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s ease;
+            position: relative;
+            font-family: var(--fonte-titulo);
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--texto-medio);
+        }
+        
+        .cal-dia:hover:not(.disabled):not(.selected) {
+            background: var(--rosa-pastel);
+            border-color: var(--rosa);
+            transform: scale(1.08);
+            box-shadow: 0 4px 12px rgba(248,187,217,0.3);
+        }
+        
+        .cal-dia.disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            background: var(--bege);
+        }
+        
+        .cal-dia.selected {
+            background: linear-gradient(135deg, var(--rosa), var(--rosa-escuro));
+            color: white;
+            border-color: var(--rosa-escuro);
+            box-shadow: 0 6px 20px rgba(233,30,99,0.3);
+            transform: scale(1.05);
+        }
+        
+        .cal-dia.today {
+            border-color: var(--amarelo);
+            background: var(--amarelo-pastel);
+        }
+        
+        .cal-dia.today.selected {
+            background: linear-gradient(135deg, var(--rosa), var(--rosa-escuro));
+            border-color: var(--rosa-escuro);
+        }
+        
+        .cal-dia .evento-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--verde);
+            position: absolute;
+            bottom: 6px;
+        }
+        
+        .cal-dia.selected .evento-dot {
+            background: white;
+        }
+        
+        /* ============================================
+           SELEÇÃO DE HORÁRIO
+           ============================================ */
+        .horario-section {
+            margin-bottom: 30px;
+        }
+        
+        .section-label {
+            font-family: var(--fonte-titulo);
+            font-weight: 700;
+            color: var(--marrom-escuro);
+            font-size: 1rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .section-label i {
+            color: var(--rosa);
+        }
+        
+        .horario-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+        
+        .horario-btn {
+            padding: 12px;
+            border: 2px solid var(--bege-escuro);
+            border-radius: 14px;
+            background: white;
+            font-family: var(--fonte-titulo);
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--texto-medio);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .horario-btn:hover:not(.disabled):not(.selected) {
+            border-color: var(--rosa);
+            background: var(--rosa-pastel);
+            transform: translateY(-2px);
+        }
+        
+        .horario-btn.selected {
+            background: linear-gradient(135deg, var(--verde), #27ae60);
+            color: white;
+            border-color: #27ae60;
+            box-shadow: 0 4px 15px rgba(39,174,96,0.3);
+        }
+        
+        .horario-btn.disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            text-decoration: line-through;
+        }
+        
+        /* ============================================
+           FORMULÁRIO
+           ============================================ */
+        .form-section {
+            margin-bottom: 25px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .form-group {
+            margin-bottom: 18px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-family: var(--fonte-titulo);
+            font-weight: 700;
+            color: var(--marrom-escuro);
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .form-group label .required {
+            color: var(--rosa-escuro);
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--bege-escuro);
+            border-radius: 14px;
+            font-family: var(--fonte-corpo);
+            font-size: 1rem;
+            color: var(--texto-escuro);
+            background: var(--bege-claro);
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--rosa);
+            box-shadow: 0 0 0 4px rgba(248,187,217,0.2);
+            background: white;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        /* Quantidade de pessoas - stepper */
+        .pessoas-stepper {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            border: 2px solid var(--bege-escuro);
+            border-radius: 14px;
+            overflow: hidden;
+            background: white;
+            width: fit-content;
+        }
+        
+        .stepper-btn {
+            width: 48px;
+            height: 48px;
+            border: none;
+            background: var(--bege);
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--marrom-escuro);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .stepper-btn:hover {
+            background: var(--rosa);
+            color: white;
+        }
+        
+        .stepper-valor {
+            width: 60px;
+            text-align: center;
+            font-family: var(--fonte-titulo);
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--marrom-escuro);
+            border: none;
+            background: transparent;
+        }
+        
+        /* ============================================
+           RESUMO DA RESERVA
+           ============================================ */
+        .resumo-box {
+            background: linear-gradient(135deg, var(--bege), var(--bege-claro));
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 2px solid var(--bege-escuro);
+        }
+        
+        .resumo-box h4 {
+            font-family: var(--fonte-titulo);
+            color: var(--marrom-escuro);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .resumo-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px dashed var(--bege-escuro);
+            font-size: 0.95rem;
+        }
+        
+        .resumo-item:last-child {
+            border-bottom: none;
+            font-weight: 700;
+            color: var(--marrom-escuro);
+            font-size: 1.1rem;
+            margin-top: 5px;
+            padding-top: 12px;
+            border-top: 2px solid var(--bege-escuro);
+        }
+        
+        /* ============================================
+           BOTÃO FINALIZAR
+           ============================================ */
+        .btn-reservar {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, var(--rosa), var(--rosa-escuro));
+            color: white;
+            border: none;
+            border-radius: 18px;
+            font-family: var(--fonte-titulo);
+            font-weight: 800;
+            font-size: 1.15rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(233,30,99,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .btn-reservar:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(233,30,99,0.4);
+        }
+        
+        .btn-reservar:active {
+            transform: scale(0.98);
+        }
+        
+        /* ============================================
+           INFO CARDS LATERAIS
+           ============================================ */
+        .info-reserva-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .info-reserva-card {
+            background: var(--fundo-card);
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: var(--sombra-suave);
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .info-reserva-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--rosa);
+            box-shadow: var(--sombra-media);
+        }
+        
+        .info-reserva-icon {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 15px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+        
+        .info-reserva-card:nth-child(1) .info-reserva-icon { background: linear-gradient(135deg, var(--rosa-pastel), var(--rosa)); }
+        .info-reserva-card:nth-child(2) .info-reserva-icon { background: linear-gradient(135deg, var(--amarelo-pastel), var(--amarelo)); }
+        .info-reserva-card:nth-child(3) .info-reserva-icon { background: linear-gradient(135deg, var(--azul-pastel), var(--azul-claro)); }
+        
+        .info-reserva-card h4 {
+            font-family: var(--fonte-titulo);
+            color: var(--marrom-escuro);
+            margin-bottom: 8px;
+        }
+        
+        .info-reserva-card p {
+            color: var(--texto-claro);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        /* ============================================
+           MODAL DE CONFIRMAÇÃO
+           ============================================ */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(62,39,35,0.6);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 20px;
+        }
+        
+        .modal-overlay.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .modal-content {
+            background: var(--fundo-card);
+            border-radius: 28px;
+            padding: 40px;
+            max-width: 450px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.2);
+            border: 3px solid var(--rosa);
+            animation: modalPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.8) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        
+        .modal-icon {
+            font-size: 5rem;
+            margin-bottom: 15px;
+            animation: bounce-soft 1s ease-in-out infinite;
+        }
+        
+        .modal-content h3 {
+            font-family: var(--fonte-titulo);
+            font-size: 1.6rem;
+            color: var(--marrom-escuro);
+            margin-bottom: 10px;
+        }
+        
+        .modal-content p {
+            color: var(--texto-claro);
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        .modal-detalhes {
+            background: var(--bege);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+        
+        .modal-detalhes p {
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+        
+        .modal-detalhes p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .modal-detalhes strong {
+            color: var(--marrom-escuro);
+        }
+        
+        .btn-modal {
+            padding: 14px 35px;
+            border-radius: 16px;
+            font-family: var(--fonte-titulo);
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        
+        .btn-modal-primary {
+            background: linear-gradient(135deg, var(--verde), #27ae60);
+            color: white;
+            box-shadow: 0 6px 20px rgba(39,174,96,0.3);
+        }
+        
+        .btn-modal-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(39,174,96,0.4);
+        }
+        
+        /* ============================================
+           RESPONSIVIDADE
+           ============================================ */
+        @media (max-width: 768px) {
+            .page-hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .tipo-tabs {
+                flex-direction: column;
+                gap: 6px;
+            }
+            
+            .tipo-tab {
+                padding: 12px;
+                font-size: 0.9rem;
+            }
+            
+            .reserva-card-body {
+                padding: 20px;
+            }
+            
+            .horario-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .info-reserva-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                padding: 30px 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .page-hero h2 {
+                font-size: 1.5rem;
+            }
+            
+            .calendario-grid {
+                gap: 3px;
+            }
+            
+            .cal-dia {
+                border-radius: 10px;
+                font-size: 0.85rem;
+            }
+            
+            .horario-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .reserva-card-header .header-icon {
+                font-size: 2.5rem;
+            }
+            
+            .reserva-card-header h3 {
+                font-size: 1.2rem;
+            }
+        }
+        
+        @keyframes bounce-soft {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- ============================================
+         HEADER
+         ============================================ -->
+    <header class="site-header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">🐱</span>
+                <h1>Purrfect Manga</h1>
+            </a>
+            <nav class="main-nav">
+                <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="cardapio.html" class="nav-link">Cardápio</a></li>
+                    <li><a href="sobre.html" class="nav-link">Sobre</a></li>
+                    <li><a href="localizacao.html" class="nav-link">Localização</a></li>
+                    <li><a href="reserva.html" class="nav-link active">Reserva</a></li>
+                    <li>
+                        <a href="carrinho.html" class="nav-link cart-link">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count" id="cartCount">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ============================================
+         HERO
+         ============================================ -->
+    <section class="page-hero">
+        <h2>📅 Reserve Sua Experiência</h2>
+        <p>Escolha como quer viver o Purrfect Manga — mesa tranquila, evento especial ou grupo de amigos!</p>
+    </section>
+
+    <!-- ============================================
+         CONTAINER DE RESERVA
+         ============================================ -->
+    <main class="reserva-container">
+        
+        <!-- Abas de Tipo -->
+        <div class="tipo-tabs">
+            <button class="tipo-tab active" onclick="switchTab('mesa')" data-tab="mesa">
+                <i class="fas fa-chair"></i>
+                <span>Mesa</span>
+            </button>
+            <button class="tipo-tab" onclick="switchTab('evento')" data-tab="evento">
+                <i class="fas fa-star"></i>
+                <span>Evento</span>
+            </button>
+            <button class="tipo-tab" onclick="switchTab('grupo')" data-tab="grupo">
+                <i class="fas fa-users"></i>
+                <span>Grupo</span>
+            </button>
+        </div>
+
+        <!-- ========== ABA: MESA ========== -->
+        <div id="tab-mesa" class="tab-content active">
+            <div class="reserva-card">
+                <div class="reserva-card-header">
+                    <span class="header-icon">☕🐱</span>
+                    <h3>Reserva de Mesa</h3>
+                    <p>Reserve sua mesa para um momento especial com café e gatinhos</p>
+                </div>
+                <div class="reserva-card-body">
+                    <form id="formMesa" onsubmit="return confirmarReserva(event, 'mesa')">
+                        
+                        <!-- Calendário -->
+                        <div class="calendario-section">
+                            <div class="section-label">
+                                <i class="far fa-calendar-alt"></i>
+                                Escolha a Data
+                            </div>
+                            <div class="calendario-header">
+                                <span class="calendario-mes" id="mesMesa">Junho 2026</span>
+                                <div class="calendario-nav">
+                                    <button type="button" class="cal-nav-btn" onclick="mudarMes(-1, 'mesa')"><i class="fas fa-chevron-left"></i></button>
+                                    <button type="button" class="cal-nav-btn" onclick="mudarMes(1, 'mesa')"><i class="fas fa-chevron-right"></i></button>
+                                </div>
+                            </div>
+                            <div class="calendario-grid" id="calendarioMesa">
+                                <!-- Gerado por JS -->
+                            </div>
+                            <input type="hidden" id="dataMesa" required>
+                        </div>
+
+                        <!-- Horários -->
+                        <div class="horario-section">
+                            <div class="section-label">
+                                <i class="far fa-clock"></i>
+                                Escolha o Horário
+                            </div>
+                            <div class="horario-grid" id="horariosMesa">
+                                <button type="button" class="horario-btn" onclick="selectHorario(this, 'mesa')">08:00</button>
+                                <button type="button" class="horario-btn" onclick="selectHorario(this, 'mesa')">09:00</button>
+                                <button type="button" class="horario-btn" onclick="selectHorario(this, 'mesa')">10:00</button>
+                                <button type="button" class="horario-btn" onclick="selectHorario(this, 'mesa')">11:00</button>
+                                <button type="button" class="horario-btn" onclick="selectHorario(this, 'mesa')">14:00</button>
+                                <button type="button" class="horario-btn" onclick="selectHorario(this, 'mesa')">15:00</button>
+                                <button type="button" class="horario-btn" onclick="selectHorario(this, 'mesa')">16:00</button>
+                                <button type="button" class="horario-btn" onclick="selectHorario(this, 'mesa')">17:00</button>
+                                <button type="button" class="horario-btn" onclick="selectHorario(this, 'mesa')">18:00</button>
+                                <button type="button" class="horario-btn" onclick="selectHorario(this, 'mesa')">19:00</button>
+                                <button type="button" class="horario-btn disabled">20:00</button>
+                                <button type="button" class="horario-btn disabled">21:00</button>
+                            </div>
+                            <input type="hidden" id="horarioMesa" required>
+                        </div>
+
+                        <!-- Pessoas -->
+                        <div class="form-section">
+                            <div class="section-label">
+                                <i class="fas fa-user-friends"></i>
+                                Quantidade de Pessoas
+                            </div>
+                            <div class="pessoas-stepper">
+                                <button type="button" class="stepper-btn" onclick="changePessoas(-1, 'mesa')">−</button>
+                                <input type="text" class="stepper-valor" id="pessoasMesa" value="2" readonly>
+                                <button type="button" class="stepper-btn" onclick="changePessoas(1, 'mesa')">+</button>
+                            </div>
+                        </div>
+
+                        <!-- Dados -->
+                        <div class="form-section">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Nome <span class="required">*</span></label>
+                                    <input type="text" id="nomeMesa" placeholder="Seu nome completo" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Telefone <span class="required">*</span></label>
+                                    <input type="tel" id="telMesa" placeholder="(11) 98765-4321" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>E-mail <span class="required">*</span></label>
+                                <input type="email" id="emailMesa" placeholder="seu@email.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Observações</label>
+                                <textarea id="obsMesa" placeholder="Alguma preferência de mesa, alergia, ocasião especial..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Resumo -->
+                        <div class="resumo-box" id="resumoMesa" style="display:none;">
+                            <h4><i class="fas fa-receipt"></i> Resumo da Reserva</h4>
+                            <div class="resumo-item">
+                                <span>Tipo</span>
+                                <span>Mesa Individual</span>
+                            </div>
+                            <div class="resumo-item">
+                                <span>Data</span>
+                                <span id="resumoDataMesa">—</span>
+                            </div>
+                            <div class="resumo-item">
+                                <span>Horário</span>
+                                <span id="resumoHorarioMesa">—</span>
+                            </div>
+                            <div class="resumo-item">
+                                <span>Pessoas</span>
+                                <span id="resumoPessoasMesa">2</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-reservar">
+                            <i class="fas fa-calendar-check"></i>
+                            Confirmar Reserva
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== ABA: EVENTO ========== -->
+        <div id="tab-evento" class="tab-content">
+            <div class="reserva-card">
+                <div class="reserva-card-header" style="background: linear-gradient(135deg, var(--amarelo-pastel), var(--amarelo-claro));">
+                    <span class="header-icon">🎉🎌</span>
+                    <h3>Reserva para Evento</h3>
+                    <p>Aniversários, cosplay, lançamentos de mangá e muito mais!</p>
+                </div>
+                <div class="reserva-card-body">
+                    <form id="formEvento" onsubmit="return confirmarReserva(event, 'evento')">
+                        
+                        <!-- Tipo de Evento -->
+                        <div class="form-section">
+                            <div class="section-label">
+                                <i class="fas fa-star"></i>
+                                Tipo de Evento
+                            </div>
+                            <div class="form-group">
+                                <select id="tipoEvento" required onchange="atualizarResumo('evento')">
+                                    <option value="">Selecione o tipo de evento...</option>
+                                    <option value="Aniversário">🎂 Aniversário</option>
+                                    <option value="Cosplay">👘 Encontro de Cosplay</option>
+                                    <option value="Lançamento">📚 Lançamento de Mangá</option>
+                                    <option value="Desenho">🎨 Aula de Desenho</option>
+                                    <option value="Outro">✨ Outro</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Calendário -->
+                        <div class="calendario-section">
+                            <div class="section-label">
+                                <i class="far fa-calendar-alt"></i>
+                                Escolha a Data
+                            </div>
+                            <div class="calendario-header">
+                                <span class="calendario-mes" id="mesEvento">Junho 2026</span>
+                                <div class="calendario-nav">
+                                    <button type="button" class="cal-nav-btn" onclick="mudarMes(-1, 'evento')"><i class="fas fa-chevron-left"></i></button>
+                                    <button type="button" class="cal-nav-btn" onclick="mudarMes(1, 'evento')"><i class="fas fa-chevron-right"></i></button>
+                                </div>
+                            </div>
+                            <div class="calendario-grid" id="calendarioEvento"></div>
+                            <input type="hidden" id="dataEvento" required>
+                        </div>
+
+                        <!-- Horários -->
+                        <div class="horario-section">
+                            <div class="section-label">
+                                <i class="far fa-clock"></i>
+                                Escolha o Horário
+                            </div>
+                            <div class="horario-grid" id="horariosEvento">
+                                <button type="button" class="horario-btn" onclick="selectHorario(this, 'evento')">10:00</button>
+                                <button type="button" class="horario-btn" onclick="selectHorario(this, 'evento')">14:00</button>
+                                <button type="button" class="horario-btn" onclick="selectHorario(this, 'evento')">16:00</button>
+                                <button type="button" class="horario-btn" onclick="selectHorario(this, 'evento')">18:00</button>
+                            </div>
+                            <input type="hidden" id="horarioEvento" required>
+                        </div>
+
+                        <!-- Pessoas -->
+                        <div class="form-section">
+                            <div class="section-label">
+                                <i class="fas fa-user-friends"></i>
+                                Quantidade de Participantes
+                            </div>
+                            <div class="pessoas-stepper">
+                                <button type="button" class="stepper-btn" onclick="changePessoas(-1, 'evento')">−</button>
+                                <input type="text" class="stepper-valor" id="pessoasEvento" value="10" readonly>
+                                <button type="button" class="stepper-btn" onclick="changePessoas(1, 'evento')">+</button>
+                            </div>
+                            <p style="color: var(--texto-claro); font-size: 0.85rem; margin-top: 8px;">
+                                <i class="fas fa-info-circle"></i> Eventos a partir de 8 pessoas. Máximo: 30.
+                            </p>
+                        </div>
+
+                        <!-- Dados -->
+                        <div class="form-section">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Nome do Responsável <span class="required">*</span></label>
+                                    <input type="text" id="nomeEvento" placeholder="Seu nome completo" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Telefone <span class="required">*</span></label>
+                                    <input type="tel" id="telEvento" placeholder="(11) 98765-4321" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>E-mail <span class="required">*</span></label>
+                                <input type="email" id="emailEvento" placeholder="seu@email.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Detalhes do Evento</label>
+                                <textarea id="obsEvento" placeholder="Conte-nos mais sobre o evento, tema, decoração desejada..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Resumo -->
+                        <div class="resumo-box" id="resumoEvento" style="display:none;">
+                            <h4><i class="fas fa-receipt"></i> Resumo do Evento</h4>
+                            <div class="resumo-item">
+                                <span>Tipo</span>
+                                <span id="resumoTipoEvento">—</span>
+                            </div>
+                            <div class="resumo-item">
+                                <span>Data</span>
+                                <span id="resumoDataEvento">—</span>
+                            </div>
+                            <div class="resumo-item">
+                                <span>Horário</span>
+                                <span id="resumoHorarioEvento">—</span>
+                            </div>
+                            <div class="resumo-item">
+                                <span>Participantes</span>
+                                <span id="resumoPessoasEvento">10</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-reservar" style="background: linear-gradient(135deg, var(--amarelo), #f39c12);">
+                            <i class="fas fa-star"></i>
+                            Solicitar Evento
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== ABA: GRUPO ========== -->
+        <div id="tab-grupo" class="tab-content">
+            <div class="reserva-card">
+                <div class="reserva-card-header" style="background: linear-gradient(135deg, var(--azul-pastel), var(--azul-claro));">
+                    <span class="header-icon">👥📖</span>
+                    <h3>Reserva em Grupo</h3>
+                    <p>Perfeito para encontros de amigos, clubes de leitura e confraternizações</p>
+                </div>
+                <div class="reserva-card-body">
+                    <form id="formGrupo" onsubmit="return confirmarReserva(event, 'grupo')">
+                        
+                        <!-- Nome do Grupo -->
+                        <div class="form-section">
+                            <div class="form-group">
+                                <label>Nome do Grupo <span class="required">*</span></label>
+                                <input type="text" id="nomeGrupo" placeholder="Ex: Clube de Leitura Otaku SP" required>
+                            </div>
+                        </div>
+
+                        <!-- Calendário -->
+                        <div class="calendario-section">
+                            <div class="section-label">
+                                <i class="far fa-calendar-alt"></i>
+                                Escolha a Data
+                            </div>
+                            <div class="calendario-header">
+                                <span class="calendario-mes" id="mesGrupo">Junho 2026</span>
+                                <div class="calendario-nav">
+                                    <button type="button" class="cal-nav-btn" onclick="mudarMes(-1, 'grupo')"><i class="fas fa-chevron-left"></i></button>
+                                    <button type="button" class="cal-nav-btn" onclick="mudarMes(1, 'grupo')"><i class="fas fa-chevron-right"></i></button>
+                                </div>
+                            </div>
+                            <div class="calendario-grid" id="calendarioGrupo"></div>
+                            <input type="hidden" id="dataGrupo" required>
+                        </div>
+
+                        <!-- Horários -->
+                        <div class="horario-section">
+                            <div class="section-label">
+                                <i class="far fa-clock"></i>
+                                Escolha o Horário
+                            </div>
+                            <div class="horario-grid" id="horariosGrupo">
+                                <button type="button" class="horario-btn" onclick="selectHorario(this, 'grupo')">09:00</button>
+                                <button type="button" class="horario-btn" onclick="selectHorario(this, 'grupo')">10:00</button>
+                                <button type="button" class="horario-btn" onclick="selectHorario(this, 'grupo')">14:00</button>
+                                <button type="button" class="horario-btn" onclick="selectHorario(this, 'grupo')">15:00</button>
+                                <button type="button" class="horario-btn" onclick="selectHorario(this, 'grupo')">16:00</button>
+                                <button type="button" class="horario-btn" onclick="selectHorario(this, 'grupo')">17:00</button>
+                            </div>
+                            <input type="hidden" id="horarioGrupo" required>
+                        </div>
+
+                        <!-- Pessoas -->
+                        <div class="form-section">
+                            <div class="section-label">
+                                <i class="fas fa-user-friends"></i>
+                                Quantidade de Pessoas
+                            </div>
+                            <div class="pessoas-stepper">
+                                <button type="button" class="stepper-btn" onclick="changePessoas(-1, 'grupo')">−</button>
+                                <input type="text" class="stepper-valor" id="pessoasGrupo" value="6" readonly>
+                                <button type="button" class="stepper-btn" onclick="changePessoas(1, 'grupo')">+</button>
+                            </div>
+                            <p style="color: var(--texto-claro); font-size: 0.85rem; margin-top: 8px;">
+                                <i class="fas fa-info-circle"></i> Grupos de 4 a 20 pessoas.
+                            </p>
+                        </div>
+
+                        <!-- Dados -->
+                        <div class="form-section">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Nome do Responsável <span class="required">*</span></label>
+                                    <input type="text" id="nomeRespGrupo" placeholder="Seu nome completo" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Telefone <span class="required">*</span></label>
+                                    <input type="tel" id="telGrupo" placeholder="(11) 98765-4321" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>E-mail <span class="required">*</span></label>
+                                <input type="email" id="emailGrupo" placeholder="seu@email.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Observações</label>
+                                <textarea id="obsGrupo" placeholder="Alguma necessidade especial, preferência de área, etc."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Resumo -->
+                        <div class="resumo-box" id="resumoGrupo" style="display:none;">
+                            <h4><i class="fas fa-receipt"></i> Resumo do Grupo</h4>
+                            <div class="resumo-item">
+                                <span>Grupo</span>
+                                <span id="resumoNomeGrupo">—</span>
+                            </div>
+                            <div class="resumo-item">
+                                <span>Data</span>
+                                <span id="resumoDataGrupo">—</span>
+                            </div>
+                            <div class="resumo-item">
+                                <span>Horário</span>
+                                <span id="resumoHorarioGrupo">—</span>
+                            </div>
+                            <div class="resumo-item">
+                                <span>Pessoas</span>
+                                <span id="resumoPessoasGrupo">6</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-reservar" style="background: linear-gradient(135deg, var(--azul-claro), #5dade2);">
+                            <i class="fas fa-users"></i>
+                            Reservar para Grupo
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Info Cards -->
+        <div class="info-reserva-grid">
+            <div class="info-reserva-card">
+                <div class="info-reserva-icon">📅</div>
+                <h4>Cancelamento Grátis</h4>
+                <p>Cancel ou reagende sua reserva até 2h antes sem nenhuma taxa.</p>
+            </div>
+            <div class="info-reserva-card">
+                <div class="info-reserva-icon">🎁</div>
+                <h4>Aniversariante</h4>
+                <p>Na reserva de aniversário, o aniversariante ganha um bolo especial!</p>
+            </div>
+            <div class="info-reserva-card">
+                <div class="info-reserva-icon">🐱</div>
+                <h4>Tempo com Gatinhos</h4>
+                <p>Todas as reservas incluem 1h no espaço cat-friendly.</p>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ============================================
+         MODAL DE CONFIRMAÇÃO
+         ============================================ -->
+    <div class="modal-overlay" id="modalConfirmacao">
+        <div class="modal-content">
+            <div class="modal-icon">🎉</div>
+            <h3>Reserva Confirmada!</h3>
+            <p>Enviamos um e-mail com todos os detalhes. Mal podemos esperar para te receber!</p>
+            <div class="modal-detalhes" id="modalDetalhes">
+                <!-- Preenchido por JS -->
+            </div>
+            <button class="btn-modal btn-modal-primary" onclick="fecharModal()">
+                <i class="fas fa-check"></i> Entendido!
+            </button>
+        </div>
+    </div>
+
+    <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <span class="footer-icon">🐱</span>
+                <h3>Purrfect Manga</h3>
+                <p>Onde cada xícara conta uma história e cada gatinho rouba um pedacinho do seu coração.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Links Rápidos</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="cardapio.html">Cardápio</a></li>
+                    <li><a href="sobre.html">Sobre Nós</a></li>
+                    <li><a href="localizacao.html">Localização</a></li>
+                    <li><a href="reserva.html">Reservas</a></li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <h4>Siga-nos</h4>
+                <div class="social-icons">
+                    <a href="https://instagram.com/purrfectmanga" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://twitter.com/purrfectmanga" target="_blank" rel="noopener" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="https://tiktok.com/@purrfectmanga" target="_blank" rel="noopener" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>🐾 Purrfect Manga © 2026 — Feito com amor, café e muitos ronrons ☕🐱</p>
+        </div>
+    </footer>
+
+    <!-- ============================================
+         SCRIPTS
+         ============================================ -->
+    <script>
+        // ==========================================
+        // MENU MOBILE
+        // ==========================================
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            menuToggle.classList.toggle('active');
+            document.body.style.overflow = navMenu.classList.contains('active') ? 'hidden' : '';
+        });
+        
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                menuToggle.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+        
+        // ==========================================
+        // CARRINHO
+        // ==========================================
+        let cart = JSON.parse(localStorage.getItem('purrfectCart')) || [];
+        const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+        document.getElementById('cartCount').textContent = count;
+        
+        // ==========================================
+        // TROCA DE ABAS
+        // ==========================================
+        function switchTab(tipo) {
+            // Atualiza botões
+            document.querySelectorAll('.tipo-tab').forEach(tab => {
+                tab.classList.toggle('active', tab.dataset.tab === tipo);
+            });
+            
+            // Atualiza conteúdo
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById('tab-' + tipo).classList.add('active');
+        }
+        
+        // ==========================================
+        // CALENDÁRIO
+        // ==========================================
+        const meses = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+        const diasSemana = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+        
+        let calendarios = {
+            mesa: { dataAtual: new Date(2026, 5, 1), dataSelecionada: null },
+            evento: { dataAtual: new Date(2026, 5, 1), dataSelecionada: null },
+            grupo: { dataAtual: new Date(2026, 5, 1), dataSelecionada: null }
+        };
+        
+        function gerarCalendario(tipo) {
+            const cal = calendarios[tipo];
+            const ano = cal.dataAtual.getFullYear();
+            const mes = cal.dataAtual.getMonth();
+            
+            // Atualiza título
+            document.getElementById('mes' + tipo.charAt(0).toUpperCase() + tipo.slice(1)).textContent = 
+                meses[mes] + ' ' + ano;
+            
+            const primeiroDia = new Date(ano, mes, 1).getDay();
+            const ultimoDia = new Date(ano, mes + 1, 0).getDate();
+            const hoje = new Date();
+            hoje.setHours(0,0,0,0);
+            
+            let html = '';
+            
+            // Cabeçalho dos dias
+            diasSemana.forEach(dia => {
+                html += `<div class="cal-dia-label">${dia}</div>`;
+            });
+            
+            // Espaços vazios antes do primeiro dia
+            for (let i = 0; i < primeiroDia; i++) {
+                html += `<div class="cal-dia disabled"></div>`;
+            }
+            
+            // Dias do mês
+            for (let dia = 1; dia <= ultimoDia; dia++) {
+                const dataDia = new Date(ano, mes, dia);
+                const dataStr = `${ano}-${String(mes+1).padStart(2,'0')}-${String(dia).padStart(2,'0')}`;
+                
+                let classes = 'cal-dia';
+                let disabled = false;
+                
+                // Passado
+                if (dataDia < hoje) {
+                    classes += ' disabled';
+                    disabled = true;
+                }
+                
+                // Hoje
+                if (dataDia.getTime() === hoje.getTime()) {
+                    classes += ' today';
+                }
+                
+                // Selecionado
+                if (cal.dataSelecionada === dataStr) {
+                    classes += ' selected';
+                }
+                
+                // Evento aleatório (simulação)
+                const temEvento = !disabled && (dia % 7 === 0 || dia % 11 === 0);
+                
+                html += `<div class="${classes}" 
+                    ${!disabled ? `onclick="selectData('${tipo}', '${dataStr}', this)"` : ''}>
+                    ${dia}
+                    ${temEvento && !disabled ? '<span class="evento-dot"></span>' : ''}
+                </div>`;
+            }
+            
+            document.getElementById('calendario' + tipo.charAt(0).toUpperCase() + tipo.slice(1)).innerHTML = html;
+        }
+        
+        function mudarMes(direcao, tipo) {
+            calendarios[tipo].dataAtual.setMonth(calendarios[tipo].dataAtual.getMonth() + direcao);
+            gerarCalendario(tipo);
+        }
+        
+        function selectData(tipo, dataStr, el) {
+            // Remove seleção anterior
+            const container = el.parentElement;
+            container.querySelectorAll('.cal-dia.selected').forEach(d => d.classList.remove('selected'));
+            
+            // Adiciona nova seleção
+            el.classList.add('selected');
+            calendarios[tipo].dataSelecionada = dataStr;
+            
+            // Atualiza input hidden
+            document.getElementById('data' + tipo.charAt(0).toUpperCase() + tipo.slice(1)).value = dataStr;
+            
+            // Atualiza resumo
+            atualizarResumo(tipo);
+        }
+        
+        // Inicializa calendários
+        ['mesa', 'evento', 'grupo'].forEach(tipo => gerarCalendario(tipo));
+        
+        // ==========================================
+        // SELEÇÃO DE HORÁRIO
+        // ==========================================
+        function selectHorario(btn, tipo) {
+            if (btn.classList.contains('disabled')) return;
+            
+            const container = btn.parentElement;
+            container.querySelectorAll('.horario-btn.selected').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            
+            document.getElementById('horario' + tipo.charAt(0).toUpperCase() + tipo.slice(1)).value = btn.textContent;
+            
+            atualizarResumo(tipo);
+        }
+        
+        // ==========================================
+        // STEPPER DE PESSOAS
+        // ==========================================
+        function changePessoas(delta, tipo) {
+            const input = document.getElementById('pessoas' + tipo.charAt(0).toUpperCase() + tipo.slice(1));
+            let val = parseInt(input.value) + delta;
+            
+            const min = tipo === 'evento' ? 8 : (tipo === 'grupo' ? 4 : 1);
+            const max = tipo === 'evento' ? 30 : (tipo === 'grupo' ? 20 : 8);
+            
+            if (val >= min && val <= max) {
+                input.value = val;
+                atualizarResumo(tipo);
+            }
+        }
+        
+        // ==========================================
+        // ATUALIZAR RESUMO
+        // ==========================================
+        function atualizarResumo(tipo) {
+            const resumo = document.getElementById('resumo' + tipo.charAt(0).toUpperCase() + tipo.slice(1));
+            resumo.style.display = 'block';
+            
+            const data = calendarios[tipo].dataSelecionada;
+            const dataFormatada = data ? new Date(data + 'T12:00:00').toLocaleDateString('pt-BR') : '—';
+            
+            const horario = document.getElementById('horario' + tipo.charAt(0).toUpperCase() + tipo.slice(1)).value || '—';
+            const pessoas = document.getElementById('pessoas' + tipo.charAt(0).toUpperCase() + tipo.slice(1)).value;
+            
+            if (tipo === 'mesa') {
+                document.getElementById('resumoDataMesa').textContent = dataFormatada;
+                document.getElementById('resumoHorarioMesa').textContent = horario;
+                document.getElementById('resumoPessoasMesa').textContent = pessoas;
+            } else if (tipo === 'evento') {
+                const tipoEvento = document.getElementById('tipoEvento').value || '—';
+                document.getElementById('resumoTipoEvento').textContent = tipoEvento;
+                document.getElementById('resumoDataEvento').textContent = dataFormatada;
+                document.getElementById('resumoHorarioEvento').textContent = horario;
+                document.getElementById('resumoPessoasEvento').textContent = pessoas;
+            } else {
+                const nomeGrupo = document.getElementById('nomeGrupo').value || '—';
+                document.getElementById('resumoNomeGrupo').textContent = nomeGrupo;
+                document.getElementById('resumoDataGrupo').textContent = dataFormatada;
+                document.getElementById('resumoHorarioGrupo').textContent = horario;
+                document.getElementById('resumoPessoasGrupo').textContent = pessoas;
+            }
+        }
+        
+        // Atualiza resumo ao digitar nome do grupo
+        document.getElementById('nomeGrupo')?.addEventListener('input', () => atualizarResumo('grupo'));
+        document.getElementById('tipoEvento')?.addEventListener('change', () => atualizarResumo('evento'));
+        
+        // ==========================================
+        // CONFIRMAR RESERVA
+        // ==========================================
+        function confirmarReserva(e, tipo) {
+            e.preventDefault();
+            
+            const data = calendarios[tipo].dataSelecionada;
+            const horario = document.getElementById('horario' + tipo.charAt(0).toUpperCase() + tipo.slice(1)).value;
+            
+            if (!data) {
+                alert('Por favor, selecione uma data no calendário! 📅');
+                return false;
+            }
+            if (!horario) {
+                alert('Por favor, selecione um horário! ⏰');
+                return false;
+            }
+            
+            // Monta detalhes do modal
+            const dataFormatada = new Date(data + 'T12:00:00').toLocaleDateString('pt-BR', {
+                weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+            });
+            
+            let detalhesHtml = `
+                <p><strong>📅 Data:</strong> ${dataFormatada}</p>
+                <p><strong>⏰ Horário:</strong> ${horario}</p>
+            `;
+            
+            if (tipo === 'mesa') {
+                const nome = document.getElementById('nomeMesa').value;
+                const pessoas = document.getElementById('pessoasMesa').value;
+                detalhesHtml += `<p><strong>👤 Nome:</strong> ${nome}</p>`;
+                detalhesHtml += `<p><strong>👥 Pessoas:</strong> ${pessoas}</p>`;
+            } else if (tipo === 'evento') {
+                const tipoEv = document.getElementById('tipoEvento').value;
+                const pessoas = document.getElementById('pessoasEvento').value;
+                detalhesHtml += `<p><strong>🎉 Tipo:</strong> ${tipoEv}</p>`;
+                detalhesHtml += `<p><strong>👥 Participantes:</strong> ${pessoas}</p>`;
+            } else {
+                const nomeGrupo = document.getElementById('nomeGrupo').value;
+                const pessoas = document.getElementById('pessoasGrupo').value;
+                detalhesHtml += `<p><strong>👥 Grupo:</strong> ${nomeGrupo}</p>`;
+                detalhesHtml += `<p><strong>👥 Pessoas:</strong> ${pessoas}</p>`;
+            }
+            
+            document.getElementById('modalDetalhes').innerHTML = detalhesHtml;
+            document.getElementById('modalConfirmacao').classList.add('active');
+            document.body.style.overflow = 'hidden';
+            
+            // Limpa formulário
+            e.target.reset();
+            calendarios[tipo].dataSelecionada = null;
+            gerarCalendario(tipo);
+            document.querySelectorAll('.horario-btn.selected').forEach(b => b.classList.remove('selected'));
+            document.getElementById('resumo' + tipo.charAt(0).toUpperCase() + tipo.slice(1)).style.display = 'none';
+            
+            return false;
+        }
+        
+        function fecharModal() {
+            document.getElementById('modalConfirmacao').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        
+        // Fecha modal ao clicar fora
+        document.getElementById('modalConfirmacao').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) fecharModal();
+        });
+    </script>
+</body>
+</html>
